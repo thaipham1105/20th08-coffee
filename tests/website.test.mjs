@@ -55,6 +55,7 @@ test('Toàn bộ tài nguyên ảnh Logo, Menu gốc, QR Thanh toán và Gallery
     'scripts/menu-data.js',
     'scripts/qr-gen.js',
     'scripts/app.js',
+    'scripts/dau-trang.js',
     'assets/images/logo.png',
     'assets/images/menu-goc.png',
     'assets/images/qr-thanh-toan.png',

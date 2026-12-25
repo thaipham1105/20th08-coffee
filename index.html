@@ -88,6 +88,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles/main.css" />
+  <script defer src="./scripts/dau-trang.js"></script>
 </head>
 <body>
   <!-- Họa tiết lá bóng nắng chìm tinh tế -->
@@ -124,26 +125,30 @@
         <img src="./assets/images/logo.png" alt="Logo 20th08 Tiệm Cà Phê" class="brand-lockup__logo" />
         <div class="brand-lockup__text">
           <span class="brand-lockup__title">20<sup>th</sup>08 <small>Coffee</small></span>
-          <span class="brand-lockup__sub">Tiệm cà phê sân vườn · An Phú Đông</span>
+          <span class="brand-lockup__sub">Tiệm cà phê sân vườn</span>
         </div>
       </a>
 
-      <nav class="site-nav" aria-label="Điều hướng chính">
-        <a href="#thuc-don">Thực đơn QR</a>
+      <nav class="site-nav" id="siteNav" aria-label="Điều hướng chính">
+        <a href="#thuc-don">Thực đơn</a>
         <a href="#khong-gian">Không gian</a>
-        <a href="#acoustic">Đêm nhạc Acoustic</a>
+        <a href="#acoustic">Đêm Acoustic</a>
         <a href="#chi-duong">Chỉ đường</a>
-        <a href="#qr-studio">Mã QR Bàn</a>
+        <div class="site-nav__extra">
+          <a href="tel:0967333239" data-link="phone">Gọi <span data-phone-text>0967 333 239</span></a>
+          <a href="https://zalo.me/0967333239" data-link="zalo" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+          <button type="button" id="navWifiBtn">Chép mật khẩu Wi-Fi</button>
+        </div>
       </nav>
 
       <div class="site-header__cta">
-        <button type="button" class="btn-wifi-mini" id="headerWifiBtn" title="Sao chép mật khẩu Wi-Fi 20082008">
+        <button type="button" class="btn-wifi-mini" id="headerWifiBtn" aria-label="Chép mật khẩu Wi-Fi" title="Sao chép mật khẩu Wi-Fi 20082008">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M2 8.82a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.5 16.429a5 5 0 0 1 7 0M12 20h.01" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span>Wi-Fi</span>
         </button>
-        <button type="button" class="btn-pay-mini" id="headerPayQrBtn" title="Mở mã QR Thanh toán (MoMo & 50+ Ngân hàng)">
+        <button type="button" class="btn-pay-mini" id="headerPayQrBtn" aria-label="Mở mã QR thanh toán" title="Mở mã QR Thanh toán (MoMo & 50+ Ngân hàng)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" rx="1"/>
             <rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -157,8 +162,14 @@
             <path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Z" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M6 2v3M10 2v3M14 2v3" stroke-linecap="round"/>
           </svg>
-          <span>Khay món</span>
+          <span>Khay<span class="btn-cart-top__more"> món</span></span>
           <span class="cart-badge" id="headerCartCount">0</span>
+        </button>
+        <button type="button" class="btn-nav-toggle" id="navToggleBtn" aria-label="Mở menu trang" aria-expanded="false" aria-controls="siteNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path class="icon-open" d="M4 7h16M4 12h16M4 17h16"/>
+            <path class="icon-close" d="M6 6l12 12M18 6 6 18"/>
+          </svg>
         </button>
       </div>
     </div>

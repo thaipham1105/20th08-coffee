@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Điều kiện đặt món · 20th08 Coffee</title>
+  <meta name="description" content="Giá, thanh toán, hủy đơn, hoàn tiền và thông tin được lưu khi đặt món tại 20th08 Coffee." />
+  <link rel="canonical" href="https://20th08.vn/dieu-kien-dat-mon.html" />
+  <link rel="icon" type="image/png" href="./assets/images/logo.png" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <style>
+    .dieu-kien { max-width: 680px; margin: 0 auto; padding: 32px 20px 60px; font-size: 16px; }
+    .dieu-kien h1 { margin: 18px 0 4px; font-size: 30px; line-height: 1.2; }
+    .dieu-kien h2 { margin: 28px 0 6px; font-size: 19px; }
+    .dieu-kien p, .dieu-kien ul { margin: 0 0 8px; }
+    .dieu-kien a { color: var(--leaf-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="dieu-kien">
+    <a href="./">Về thực đơn</a>
+    <h1>Điều kiện đặt món</h1>
+    <p>Áp dụng khi anh chị gửi đơn về quầy qua website 20th08.vn.</p>
+
+    <h2>Đơn vị bán hàng</h2>
+    <p>20th08 Coffee, 20 Vườn Lài nối dài, Phường An Phú Đông, Quận 12, TP.HCM</p>
+    <p id="dongChu" hidden>Chủ quản website: <strong id="chuQuan"></strong></p>
+    <p id="dongMa" hidden>Mã số thuế: <strong id="maSoThue"></strong></p>
+    <p>Điện thoại và Zalo: <a href="tel:0967333239">0967 333 239</a></p>
+
+    <h2>Giá và phạm vi phục vụ</h2>
+    <ul>
+      <li>Giá trên thực đơn là số tiền phải trả. Gửi đơn qua web không mất thêm phí.</li>
+      <li>Tiệm nhận đơn qua web cho khách tại bàn và khách tự đến lấy, trong giờ mở cửa 06:30 – 22:30. Tiệm chưa giao hàng tận nơi.</li>
+      <li>Hình món dùng để minh họa.</li>
+    </ul>
+
+    <h2>Nhận đơn</h2>
+    <p>Đơn có hiệu lực khi quầy bấm nhận và màn hình của anh chị chuyển sang “Pha chế”. Món được làm theo thứ tự đơn và mang ra bàn, hoặc giao tại quầy nếu mang về.</p>
+
+    <h2>Thanh toán</h2>
+    <p>Anh chị chuyển khoản bằng mã QR của đơn, hoặc trả tại quầy. Quầy xác nhận đã nhận tiền ngay trên màn hình đơn.</p>
+
+    <h2>Hủy đơn, đổi món và hoàn tiền</h2>
+    <ul>
+      <li>Anh chị tự hủy được khi quầy chưa nhận đơn và anh chị chưa báo đã chuyển khoản. Sau đó, anh chị nhờ nhân viên hỗ trợ.</li>
+      <li>Món làm sai hoặc không đúng như giới thiệu: tiệm làm lại hoặc hoàn tiền món đó.</li>
+      <li>Hết món hay tiệm phải hủy đơn đã trả tiền: tiệm hoàn đủ số tiền đã nhận.</li>
+    </ul>
+
+    <h2>Thông tin được lưu</h2>
+    <p>Mỗi đơn lưu số bàn, món, ghi chú, số tiền, cách trả và thời gian. Tiệm không hỏi tên hay số điện thoại của anh chị khi đặt món. Sổ đơn được giữ ít nhất 3 năm để đối chiếu và không chia sẻ cho bên khác, trừ khi cơ quan có thẩm quyền yêu cầu. Anh chị đừng ghi thông tin riêng tư vào ô ghi chú.</p>
+
+    <h2>Phản ánh, khiếu nại</h2>
+    <p>Anh chị nói trực tiếp với nhân viên, gọi hoặc nhắn Zalo <a href="https://zalo.me/0967333239">0967 333 239</a>, kèm số đơn và ngày đặt.</p>
+  </main>
+  <script src="./scripts/menu-data.js"></script>
+  <script>
+    (function (d) {
+      [['chuQuan', 'dongChu'], ['maSoThue', 'dongMa']].forEach(function (x) {
+        if (!d[x[0]]) return;
+        document.getElementById(x[0]).textContent = d[x[0]];
+        document.getElementById(x[1]).hidden = false;
+      });
+    })(CAFE_DATA.datMon || {});
+  </script>
+</body>
+</html>

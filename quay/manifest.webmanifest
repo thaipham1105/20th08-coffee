@@ -1,0 +1,10 @@
+{
+  "name": "Quầy nhận đơn 20th08 Coffee",
+  "short_name": "Quầy 20th08",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#3a2315",
+  "icons": [{ "src": "../assets/images/logo.png", "sizes": "any", "type": "image/png" }]
+}

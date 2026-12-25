@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Quầy nhận đơn · 20th08 Coffee</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#3a2315" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="../assets/images/logo.png" />
+  <link rel="apple-touch-icon" href="../assets/images/logo.png" />
+  <link rel="stylesheet" href="./quay.css" />
+</head>
+<body>
+  <form id="cua" class="cua" hidden>
+    <img src="../assets/images/logo.png" alt="" width="88" height="88" />
+    <h1>Quầy nhận đơn</h1>
+    <label for="pin">Mã PIN của quầy</label>
+    <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required />
+    <button class="nut nut--chinh" type="submit">Vào quầy</button>
+    <p id="cuaLoi" class="cua__loi" role="alert"></p>
+  </form>
+
+  <main id="bang" hidden>
+    <header class="dau">
+      <strong class="dau__ten">Quầy 20th08</strong>
+      <span id="noi" class="noi" role="status"></span>
+      <span id="tongNgay" class="dau__tong"></span>
+      <button type="button" class="nut" id="moCaiDat">Món hết &amp; cài đặt</button>
+    </header>
+    <button type="button" id="batChuong" class="bao bao--chuong" hidden>Chạm vào đây để bật chuông báo đơn</button>
+    <p id="baoNgung" class="bao" hidden>Đang tạm ngưng nhận đơn qua web. <button type="button" class="nut" id="moLai">Nhận đơn lại</button></p>
+    <nav class="the" id="the" aria-label="Nhóm đơn"></nav>
+    <div class="cot">
+      <section data-cot="moi"><h2>Đơn mới</h2><div id="cot-moi"></div></section>
+      <section data-cot="dang-lam"><h2>Đang làm</h2><div id="cot-dang-lam"></div></section>
+      <section data-cot="xong"><h2>Đã xong</h2><div id="cot-xong"></div></section>
+    </div>
+  </main>
+
+  <dialog id="caiDat">
+    <div class="hop__dau"><h2>Món hết &amp; cài đặt</h2><button type="button" class="nut" data-dong>Đóng</button></div>
+    <label class="gat"><input type="checkbox" id="tamNgung" /> Tạm ngưng nhận đơn qua web</label>
+    <h3>Chạm vào món đã hết</h3>
+    <div id="dsMon" class="ds-mon"></div>
+    <h3>Mã PIN</h3>
+    <form id="doiPin" class="doi-pin">
+      <input id="pinCu" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="PIN cũ" aria-label="PIN cũ" autocomplete="off" required />
+      <input id="pinMoi" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="PIN mới, 6 số" aria-label="PIN mới, 6 số" autocomplete="off" required />
+      <button class="nut" type="submit">Đổi PIN</button>
+    </form>
+    <p class="hop__cuoi"><button type="button" class="nut" id="thuChuong">Thử chuông</button> <button type="button" class="nut" id="nghi">Nghỉ ca, thoát</button></p>
+  </dialog>
+
+  <dialog id="hopHuy">
+    <h2 id="huyTen"></h2>
+    <p>Khách sẽ thấy lý do này trên điện thoại.</p>
+    <div id="lyDo" class="ds-ly-do">
+      <button type="button" class="nut" data-ly-do="Hết món">Hết món</button>
+      <button type="button" class="nut" data-ly-do="Khách đổi ý">Khách đổi ý</button>
+      <button type="button" class="nut" data-ly-do="Đơn trùng">Đơn trùng</button>
+      <button type="button" class="nut" data-ly-do="Không tìm thấy khách tại bàn">Không thấy khách tại bàn</button>
+    </div>
+    <p class="hop__cuoi"><button type="button" class="nut" data-dong>Không hủy</button></p>
+  </dialog>
+
+  <div id="loi" class="loi" role="alert" hidden></div>
+  <script src="../scripts/menu-data.js"></script>
+  <script src="./quay.js"></script>
+</body>
+</html>

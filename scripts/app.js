@@ -221,14 +221,24 @@
       customState: null,
       lastAddedItemId: '',
       lastPaymentRawAmount: 0,
-      lastPaymentTransferNote: 'THANH TOAN 20TH08'
+      lastPaymentTransferNote: 'THANH TOAN 20TH08',
+      soldOut: []
     };
+    let cartListener = null;
 
     function loadCart() {
       try {
         const raw = root.localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed.filter((x) => x && x.qty > 0) : [];
+        if (!Array.isArray(parsed)) return [];
+        // Khay lưu từ lần ghé trước: bỏ món đã ngưng bán và tính lại theo giá hiện tại
+        return parsed.filter(function (x) {
+          const item = x && x.qty > 0 && DATA.items.find((i) => i.id === x.itemId);
+          if (!item) return false;
+          const toppings = DATA.customizeOptions.toppings.filter((t) => (x.toppingIds || []).includes(t.id));
+          x.unitPrice = item.price + toppings.reduce((sum, t) => sum + (Number(t.price) || 0), 0);
+          return true;
+        });
       } catch (_) {
         return [];
       }
@@ -600,8 +610,9 @@
                 ? 'Ghi chú thêm'
                 : 'Tùy chỉnh ngọt / đá';
 
-              const actionControlHtml =
-                inCartQty > 0
+              const actionControlHtml = state.soldOut.includes(item.id)
+                ? '<span class="item-soldout">Tạm hết</span>'
+                : inCartQty > 0
                   ? '<div class="card-inline-stepper" role="group" aria-label="Số lượng ' +
                     escapeHtml(item.name) +
                     '">' +
@@ -708,6 +719,10 @@
 
     // Thêm món vào khay
     function addItemToCart(item, customOpts, qtyToAdd) {
+      if (state.soldOut.includes(item.id)) {
+        showToast('Món này tạm hết, anh chị chọn món khác giúp tiệm nhé');
+        return;
+      }
       const opts = customOpts || {};
       const tempId = item.hasTempOption ? opts.tempId || 'da' : '';
       const tempObj = DATA.customizeOptions.temperatures.find((t) => t.id === tempId);
@@ -758,6 +773,7 @@
           sugarLabel: sugarObj ? sugarObj.label : '',
           iceId: iceId,
           iceLabel: iceObj ? iceObj.label : '',
+          toppingIds: selectedToppings.slice(),
           toppingNames: toppingNames,
           note: note
         });
@@ -792,6 +808,16 @@
       }
     }
 
+    function clearCart() {
+      state.cart = [];
+      state.generalNote = '';
+      saveCart();
+      updateCartUI();
+      renderTimeRitual();
+      renderOrderDrawer();
+      renderMenu();
+    }
+
     function triggerBump(el) {
       if (!el) return;
       el.classList.remove('is-bumping');
@@ -814,6 +840,7 @@
         triggerBump(headerCount);
         triggerBump(floatingCount);
       }
+      if (cartListener) cartListener();
     }
 
     // Modal tùy chỉnh món
@@ -1012,6 +1039,8 @@
     }
 
     function openOrderDrawer() {
+      const toastEl = document.getElementById('toastMsg');
+      if (toastEl) toastEl.hidden = true;
       renderOrderDrawer();
       document.getElementById('orderDrawerModal').hidden = false;
     }
@@ -1801,12 +1830,7 @@
       });
 
       document.getElementById('clearOrderBtn').addEventListener('click', function () {
-        state.cart = [];
-        saveCart();
-        updateCartUI();
-        renderTimeRitual();
-        renderOrderDrawer();
-        renderMenu();
+        clearCart();
         showToast('Đã làm mới khay món');
       });
 
@@ -1984,6 +2008,28 @@
     bindEvents();
     renderStandeePreview();
     initScrollReveal();
+
+    // Đặt món gửi về quầy (scripts/dat-mon.js)
+    if (root.DatMon) {
+      root.DatMon.init({
+        data: DATA,
+        cart: () => state.cart,
+        totals: () => calculateCartTotals(state.cart),
+        clearCart: clearCart,
+        setSoldOut: function (ids) {
+          if (state.soldOut.join() === ids.join()) return;
+          state.soldOut = ids.slice();
+          renderMenu();
+        },
+        onCartChange: function (fn) {
+          cartListener = fn;
+        },
+        formatVND: formatVND,
+        escapeHtml: escapeHtml,
+        showToast: showToast,
+        copyText: copyText
+      });
+    }
   }
 
   if (typeof document !== 'undefined') {

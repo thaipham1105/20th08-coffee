@@ -2610,6 +2610,255 @@ a.utility-card__value {
   box-shadow: var(--shadow-elevated);
 }
 
+/* ---------- ĐẶT MÓN GỬI VỀ QUẦY ---------- */
+.khi-dat-mon,
+.link-dieu-kien,
+body.co-dat-mon .khi-thuong,
+body.co-dat-mon .drawer-cta-grid,
+body.co-dat-mon .drawer-send-grid {
+  display: none !important;
+}
+
+body.co-dat-mon .khi-dat-mon,
+body.co-dieu-kien .link-dieu-kien {
+  display: inline !important;
+}
+
+.item-soldout {
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-paper);
+  color: var(--espresso-mid);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dat-mon-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dat-mon-box[hidden] {
+  display: none;
+}
+
+.dat-mon-box .btn {
+  min-height: 50px;
+  font-size: 15.5px;
+}
+
+.dat-mon-box .btn:disabled {
+  opacity: 0.65;
+}
+
+.cach-tra {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.cach-tra__o {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--espresso);
+  text-align: left;
+  font-family: inherit;
+}
+
+.cach-tra__o strong {
+  font-size: 14.5px;
+}
+
+.cach-tra__o small {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--espresso-mid);
+}
+
+.cach-tra__o[aria-checked='true'] {
+  border-color: var(--leaf-deep);
+  background: var(--leaf-pale);
+  box-shadow: inset 0 0 0 1px var(--leaf-deep);
+}
+
+.dat-mon-dong-y {
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--espresso-mid);
+}
+
+.dat-mon-dong-y a {
+  color: var(--leaf-deep);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.don-chip {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 61;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--leaf-deep);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(20, 30, 15, 0.3);
+}
+
+.don-chip[hidden] {
+  display: none;
+}
+
+body:has(#floatingOrderBar:not([hidden])) .don-chip {
+  bottom: 84px;
+}
+
+.don-chip__cham {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f1b36f;
+}
+
+.don-chip__cham.is-xong {
+  background: #a9dcae;
+}
+
+#donTieuDe {
+  font-family: var(--font-sans);
+  font-size: 23px;
+}
+
+.don-buoc {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.don-buoc li {
+  padding-top: 9px;
+  border-top: 4px solid var(--border-strong);
+  text-align: center;
+  font-size: 13px;
+  color: var(--espresso-mid);
+}
+
+.don-buoc li.is-qua {
+  border-color: var(--leaf-mid);
+}
+
+.don-buoc li.is-nay {
+  font-weight: 700;
+  color: var(--leaf-deep);
+}
+
+.don-loi-nhan {
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.don-tra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: #fff;
+  text-align: center;
+}
+
+.don-tra.is-xong {
+  border-color: transparent;
+  background: var(--leaf-pale);
+  color: var(--leaf-deep);
+}
+
+.don-tra p {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.don-tra__ma {
+  width: min(250px, 72vw);
+}
+
+.don-tra__ma svg {
+  shape-rendering: crispEdges;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.don-tra__tien {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.don-tra__nut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.don-tra .don-tra__meo {
+  font-size: 12.5px;
+  color: var(--espresso-mid);
+}
+
+.don-tra > .btn--amber {
+  width: 100%;
+  min-height: 48px;
+  background: #9c5722;
+}
+
+.don-mon > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.don-mon small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--espresso-mid);
+}
+
+.don-mon p {
+  margin: 9px 0 0;
+  font-size: 13.5px;
+}
+
+.don-mon > .don-mon__tong {
+  border-bottom: none;
+  font-size: 15.5px;
+}
+
 /* ---------- PRINT BATCH A4 STANDEE ---------- */
 .print-only {
   display: none;

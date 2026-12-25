@@ -22,3 +22,21 @@ Mở tệp [`scripts/menu-data.js`](./scripts/menu-data.js), chỉnh giá hoặc
 **Đổi số điện thoại, Zalo, chỉ đường:** sửa `phone`, `zalo`, `links` trong `menu-data.js`, mọi nút trên web tự đổi theo. Sau đó sửa cùng số trong `index.html` (phần mô tả và khối `application/ld+json` dành cho Google) rồi chạy `npm test`, test sẽ báo nếu còn chỗ lệch.
 
 **Chỉ đường** dùng mã địa điểm của ghim `20TH08 coffee` trên Google Maps. Không đổi về tìm theo số nhà, vì Google sẽ dẫn tới một điểm khác cách quán khoảng 750 m.
+
+## 3. Đặt món gửi về quầy
+Khách quét QR bàn → chọn món → **Gửi đơn về quầy** → chuyển khoản bằng QR có sẵn số tiền (hoặc trả tại quầy) → theo dõi món. Quầy mở **20th08.vn/quay/**, nhập PIN, để màn hình sáng.
+
+| Phần | Ở đâu |
+|---|---|
+| Phía khách | `scripts/dat-mon.js`, trang `dieu-kien-dat-mon.html` |
+| Trang quầy | `quay/` |
+| Máy chủ nhận đơn | `may-chu-don/server.mjs`, chạy tại server `C:\TPV-20TH08`, cổng nội bộ 3260, task `TPV-20th08-Don` |
+
+- **Bật:** điền `datMon` trong `scripts/menu-data.js` (`api`, `chuQuan`, `maSoThue`). Để trống `api` là tắt.
+- **Tự lùi:** quầy không mở trang quá 90 giây, quầy bấm tạm ngưng, hoặc máy chủ mất mạng thì web tự về cách cũ (đưa màn hình cho nhân viên).
+- **Tiền:** “Tôi đã chuyển khoản” chỉ là lời báo của khách. Chỉ nút của quầy mới ghi là đã thu.
+- **Đổi giá, thêm món:** vẫn sửa `scripts/menu-data.js`; máy chủ tự lấy bản mới trong khoảng 3 phút.
+- **Cập nhật máy chủ:** `bash may-chu-don/deploy/cap-nhat.sh`. Mở ra Internet: `may-chu-don/deploy/mo-internet.ps1` (phải được anh Thái duyệt).
+- **Dữ liệu đơn:** `C:\TPV-20TH08\data\don.sqlite`, sao lưu mỗi ngày, giữ 30 bản. Không xóa sổ đơn (Luật Thương mại điện tử 122/2025/QH15, Điều 16).
+- **Quên PIN:** trên server chạy `node C:\TPV-20TH08\app\server.mjs dat-pin C:\TPV-20TH08\data`.
+- **Trước khi vận hành** phải thông báo với cơ quan nhà nước (Luật trên, Điều 14 khoản 1).

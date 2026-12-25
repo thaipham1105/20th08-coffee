@@ -360,9 +360,9 @@
           <div class="quick-guide-bar__steps">
             <span class="guide-step"><strong>1</strong> Chạm món để chỉnh ngọt/đá</span>
             <span class="guide-sep" aria-hidden="true">&rarr;</span>
-            <span class="guide-step"><strong>2</strong> Mở Khay đưa phiếu chữ to cho nhân viên</span>
+            <span class="guide-step"><strong>2</strong> <span class="khi-thuong">Mở Khay đưa phiếu chữ to cho nhân viên</span><span class="khi-dat-mon">Mở Khay, bấm Gửi đơn về quầy</span></span>
             <span class="guide-sep" aria-hidden="true">&rarr;</span>
-            <span class="guide-step"><strong>3</strong> Bấm QR Thanh toán chép sẵn số tiền</span>
+            <span class="guide-step"><strong>3</strong> <span class="khi-thuong">Bấm QR Thanh toán chép sẵn số tiền</span><span class="khi-dat-mon">Quét QR có sẵn số tiền hoặc trả tại quầy</span></span>
           </div>
           <button type="button" class="quick-guide-bar__close" id="dismissGuideBtn" aria-label="Ẩn hướng dẫn">&times;</button>
         </div>
@@ -672,6 +672,7 @@
         <a href="#thuc-don">Thực đơn</a>
         <a href="#khong-gian">Không gian</a>
         <a href="#qr-studio">In mã QR Bàn</a>
+        <a href="./dieu-kien-dat-mon.html" class="link-dieu-kien">Điều kiện đặt món</a>
         <a href="tel:0967333239" data-link="phone">Gọi quán</a>
         <a href="https://zalo.me/0967333239" data-link="zalo" target="_blank" rel="noopener noreferrer">Zalo</a>
         <a href="https://www.facebook.com/profile.php?id=61597451717215" target="_blank" rel="noopener noreferrer">Fanpage</a>
@@ -793,6 +794,7 @@
           <span>Tổng cộng tạm tính (<span id="drawerTotalCount">0</span> món)</span>
           <strong id="drawerTotalAmount">0đ</strong>
         </div>
+        <div id="datMonBox" class="dat-mon-box" hidden></div>
         <div class="drawer-cta-grid">
           <button type="button" class="btn btn--primary" id="showStaffScreenBtn">
             Đưa màn hình cho nhân viên
@@ -921,6 +923,7 @@
 
   <script src="./scripts/menu-data.js"></script>
   <script src="./scripts/qr-gen.js"></script>
+  <script src="./scripts/dat-mon.js"></script>
   <script src="./scripts/app.js"></script>
 </body>
 </html>

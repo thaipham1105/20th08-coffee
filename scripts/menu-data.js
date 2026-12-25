@@ -39,6 +39,9 @@
         qrId: 'COM-QRC ID: 3441690',
         providerLabel: 'MoMo QR Thế hệ 2.0 · Nhận tiền từ mọi Ví Điện Tử & 50+ Ngân hàng',
         note: 'Quét mã bằng App Ngân hàng bất kỳ (Vietcombank, MB, Techcombank, VietinBank, BIDV, ACB, Sacombank...) hoặc Ví MoMo.',
+        // Nội dung mã QR trong ảnh dưới. Web gắn thêm số tiền và số đơn vào mã này cho từng đơn.
+        // Đổi tài khoản nhận tiền thì phải thay cả dòng này lẫn 2 ảnh QR.
+        emv: '00020101021126220007vn.momo0207344169038630010A000000727013300069710250119PMC26114161000000430208QRIBFTTA53037045802VN63049156',
         cardImage: './assets/images/qr-thanh-toan.png',
         matrixImage: './assets/images/qr-thanh-toan-ma.png'
       },
@@ -69,6 +72,14 @@
           'Nhắn Fanpage để cập nhật lịch diễn mới nhất & giữ bàn đẹp'
         ]
       }
+    },
+
+    // Đặt món gửi về quầy. Để trống api thì tắt, web quay về cách đưa màn hình cho nhân viên.
+    datMon: {
+      api: '',
+      // Thông tin bắt buộc công khai trên trang Điều kiện đặt món (Luật Thương mại điện tử, Điều 11)
+      chuQuan: '',
+      maSoThue: ''
     },
 
     customizeOptions: {

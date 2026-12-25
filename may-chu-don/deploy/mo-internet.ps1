@@ -1,13 +1,18 @@
-# CHI CHAY KHI ANH THAI DA DUYET. Mo https://20th08.tpvmap.vn -> http://127.0.0.1:3260 bang Cloudflare Tunnel RIENG.
-# Dung lai cert.pem anh Thai da dang nhap cho tpvmap.vn (khong in, khong chep ra ngoai). Khong mo cong, khong sua tuong lua,
+# CHI CHAY KHI ANH THAI DA DUYET. Mo https://don.20th08.vn -> http://127.0.0.1:3260 bang Cloudflare Tunnel RIENG.
+# Can truoc: 20th08.vn da nam tren Cloudflare, va cert.pem cua RIENG 20th08.vn o C:\TPV-20TH08\khoa\cert.pem
+# (anh Thai dang nhap: cloudflared tunnel login, chon 20th08.vn). Khong in, khong chep cert ra ngoai. Khong mo cong, khong sua tuong lua,
 # khong dung toi tunnel khac. Chay TREN server.
 # Dong lai: Unregister-ScheduledTask TPV-20th08-Tunnel -Confirm:$false; dung PID cloudflared.exe cua C:\TPV-20TH08\tunnel;
-# xoa CNAME 20th08 tren Cloudflare. Web 20th08.vn tu quay ve cach goi mon cu.
+# xoa CNAME don tren Cloudflare (20th08.vn > DNS). Web 20th08.vn tu quay ve cach goi mon cu.
 $ErrorActionPreference = 'Stop'
 $goc = 'C:\TPV-20TH08'; $t = "$goc\tunnel"; $exe = "$t\cloudflared.exe"; $name = 'tpv-20th08'
-$ten = '20th08.tpvmap.vn'; $metrics = '127.0.0.1:3261'; $task = 'TPV-20th08-Tunnel'
-$cert = 'C:\SPACE-HOME-PMS\tunnel\home\.cloudflared\cert.pem'; $cred = "$t\$name.json"
-if (-not (Test-Path $cert)) { throw 'Khong thay cert.pem cua tpvmap.vn' }
+$ten = 'don.20th08.vn'; $metrics = '127.0.0.1:3261'; $task = 'TPV-20th08-Tunnel'
+$cert = "$goc\khoa\cert.pem"; $cred = "$t\$name.json"
+if (-not (Test-Path $cert)) { throw 'Khong thay cert.pem cua 20th08.vn' }
+$ns = @(Resolve-DnsName 20th08.vn -Type NS -Server 1.1.1.1 | Where-Object NameHost).NameHost -join ' '
+if ($ns -notlike '*cloudflare.com*') { throw "20th08.vn chua chuyen sang Cloudflare, dang o: $ns" }
+# Chi SYSTEM va Administrators doc duoc cert; tien trinh tunnel khong can no.
+icacls "$goc\khoa" /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' /Q | Out-Null
 if (-not (Invoke-RestMethod http://127.0.0.1:3260/api/suc-khoe -TimeoutSec 5).ok) { throw 'May chu don chua chay' }
 New-Item -ItemType Directory -Force $t | Out-Null
 if (-not (Test-Path $exe)) { Copy-Item 'C:\SPACE-HOME-PMS\tunnel\cloudflared.exe' $exe }

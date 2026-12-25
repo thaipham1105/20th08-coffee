@@ -36,7 +36,7 @@ Khách quét QR bàn → chọn món → **Gửi đơn về quầy** → chuyể
 - **Tự lùi:** quầy không mở trang quá 90 giây, quầy bấm tạm ngưng, hoặc máy chủ mất mạng thì web tự về cách cũ (đưa màn hình cho nhân viên).
 - **Tiền:** “Tôi đã chuyển khoản” chỉ là lời báo của khách. Chỉ nút của quầy mới ghi là đã thu.
 - **Đổi giá, thêm món:** vẫn sửa `scripts/menu-data.js`; máy chủ tự lấy bản mới trong khoảng 3 phút.
-- **Cập nhật máy chủ:** `bash may-chu-don/deploy/cap-nhat.sh`. Mở ra Internet: `may-chu-don/deploy/mo-internet.ps1` (phải được anh Thái duyệt).
+- **Cập nhật máy chủ:** `bash may-chu-don/deploy/cap-nhat.sh`. Mở ra Internet: `may-chu-don/deploy/mo-internet.ps1` (phải được anh Thái duyệt), địa chỉ nhận đơn là `https://don.20th08.vn`. GitHub Pages chỉ chứa web tĩnh, không nhận đơn được, nên cần tên phụ này trỏ về máy chủ. Trước đó phải chuyển DNS `20th08.vn` sang Cloudflare, giữ nguyên 4 bản ghi A và CNAME `www` đang trỏ GitHub, để chế độ DNS only.
 - **Dữ liệu đơn:** `C:\TPV-20TH08\data\don.sqlite`, sao lưu mỗi ngày, giữ 30 bản. Không xóa sổ đơn (Luật Thương mại điện tử 122/2025/QH15, Điều 16).
 - **Quên PIN:** trên server chạy `node C:\TPV-20TH08\app\server.mjs dat-pin C:\TPV-20TH08\data`.
 - **Trước khi vận hành** phải thông báo với cơ quan nhà nước (Luật trên, Điều 14 khoản 1).

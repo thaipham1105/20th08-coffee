@@ -12,6 +12,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   const STORAGE_KEY = '20th08_order_tray_v1';
   const TABLE_STORAGE_KEY = '20th08_table_name_v1';
+  const GUIDE_DISMISSED_KEY = '20th08_guide_dismissed_v1';
 
   // Icon SVG nét mảnh đồng bộ với tách cà phê trên Logo 20th08
   const CATEGORY_SVGS = {
@@ -60,11 +61,33 @@
       .replace(/'/g, '&#39;');
   }
 
-  function filterMenuItems(items, filterId, query) {
+  function getRitualForHour(rituals, hourFloat) {
+    const list = Array.isArray(rituals) ? rituals : [];
+    if (list.length === 0) return null;
+    const h = Number.isFinite(hourFloat) ? hourFloat : 9;
+    if (h < 5) {
+      return list[list.length - 1];
+    }
+    for (const r of list) {
+      if (h >= r.fromHour && h < r.toHour) return r;
+    }
+    return list[0];
+  }
+
+  function filterMenuItems(items, filterId, query, moodFilters) {
     const q = normalizeVietnamese(query);
+    const moods =
+      moodFilters || (root && root.CAFE_DATA && root.CAFE_DATA.moodFilters) || [];
+    const activeMood =
+      filterId && String(filterId).startsWith('mood-')
+        ? moods.find((m) => m.id === filterId)
+        : null;
+
     return items.filter(function (item) {
       let passCategory = true;
-      if (filterId === 'featured') {
+      if (activeMood) {
+        passCategory = Array.isArray(activeMood.itemIds) && activeMood.itemIds.includes(item.id);
+      } else if (filterId === 'featured') {
         passCategory = Boolean(item.featured);
       } else if (filterId === 'under30') {
         passCategory = item.price <= 30000;
@@ -191,7 +214,10 @@
       tableName: loadTableName(),
       generalNote: '',
       customizingItem: null,
-      customState: null
+      customState: null,
+      lastAddedItemId: '',
+      lastPaymentRawAmount: 0,
+      lastPaymentTransferNote: 'THANH TOAN 20TH08'
     };
 
     function loadCart() {
@@ -315,6 +341,128 @@
       }
     }
 
+    // Dải hướng dẫn 3 bước kiểu Duolingo
+    function initQuickGuide() {
+      const bar = document.getElementById('quickGuideBar');
+      const btn = document.getElementById('dismissGuideBtn');
+      if (!bar) return;
+      try {
+        if (root.localStorage.getItem(GUIDE_DISMISSED_KEY) === '1') {
+          bar.hidden = true;
+        }
+      } catch (_) {}
+      if (btn) {
+        btn.addEventListener('click', function () {
+          bar.hidden = true;
+          try {
+            root.localStorage.setItem(GUIDE_DISMISSED_KEY, '1');
+          } catch (_) {}
+        });
+      }
+    }
+
+    // Gợi ý theo khung giờ thực tế tại vườn (cảm hứng Aesop)
+    function renderTimeRitual() {
+      const box = document.getElementById('timeRitualBox');
+      if (!box || !Array.isArray(DATA.timeRituals)) return;
+      const now = new Date();
+      const hourFloat = now.getHours() + now.getMinutes() / 60;
+      const ritual = getRitualForHour(DATA.timeRituals, hourFloat);
+      if (!ritual) {
+        box.hidden = true;
+        return;
+      }
+      const picks = (ritual.itemIds || [])
+        .map((id) => DATA.items.find((x) => x.id === id))
+        .filter(Boolean);
+
+      const picksHtml = picks
+        .map(function (item) {
+          const inQty = countItemInCart(item.id);
+          return (
+            '<div class="ritual-pick">' +
+            '<button type="button" class="ritual-pick__media" data-action="customize" data-id="' +
+            escapeHtml(item.id) +
+            '" aria-label="Xem ' +
+            escapeHtml(item.name) +
+            '">' +
+            '<img src="./assets/images/menu/' +
+            encodeURIComponent(item.id) +
+            '.webp" alt="' +
+            escapeHtml(item.name) +
+            '" width="64" height="64" loading="lazy" decoding="async" />' +
+            '</button>' +
+            '<div class="ritual-pick__body" data-action="customize" data-id="' +
+            escapeHtml(item.id) +
+            '">' +
+            '<strong>' +
+            escapeHtml(item.name.replace(/\s*đá\s*\/\s*nóng/i, '')) +
+            '</strong>' +
+            '<span>' +
+            formatVND(item.price) +
+            '</span>' +
+            '</div>' +
+            '<button type="button" class="ritual-pick__add' +
+            (inQty > 0 ? ' is-in-cart' : '') +
+            '" data-action="quick-add" data-id="' +
+            escapeHtml(item.id) +
+            '" aria-label="Thêm ' +
+            escapeHtml(item.name) +
+            '">' +
+            (inQty > 0 ? '+' + inQty : '+') +
+            '</button>' +
+            '</div>'
+          );
+        })
+        .join('');
+
+      box.innerHTML =
+        '<div class="ritual-spotlight__intro">' +
+        '<span class="ritual-spotlight__badge">' +
+        escapeHtml(ritual.badge) +
+        '</span>' +
+        '<h3>' +
+        escapeHtml(ritual.title) +
+        '</h3>' +
+        '<p>' +
+        escapeHtml(ritual.desc) +
+        '</p>' +
+        '</div>' +
+        '<div class="ritual-spotlight__picks">' +
+        picksHtml +
+        '</div>';
+    }
+
+    // Bộ lọc theo Gu & Tâm trạng (cảm hứng Airbnb)
+    function renderMoodRail() {
+      const rail = document.getElementById('moodFilterRail');
+      if (!rail || !Array.isArray(DATA.moodFilters)) return;
+      const chipsHtml = DATA.moodFilters
+        .map(function (m) {
+          const active = state.activeFilter === m.id ? ' is-active' : '';
+          return (
+            '<button type="button" class="mood-chip' +
+            active +
+            '" data-mood="' +
+            escapeHtml(m.id) +
+            '" aria-pressed="' +
+            (state.activeFilter === m.id ? 'true' : 'false') +
+            '">' +
+            '<span class="mood-chip__icon" aria-hidden="true">' +
+            escapeHtml(m.icon) +
+            '</span>' +
+            '<span>' +
+            escapeHtml(m.name) +
+            '</span>' +
+            '</button>'
+          );
+        })
+        .join('');
+
+      rail.innerHTML =
+        '<span class="mood-rail__label">Chọn theo gu:</span>' + chipsHtml;
+    }
+
     // Render Category Pills
     function renderCategoryRail() {
       const rail = document.getElementById('categoryRail');
@@ -400,6 +548,7 @@
             const clearBtn = document.getElementById('clearSearchBtn');
             if (input) input.value = '';
             if (clearBtn) clearBtn.hidden = true;
+            renderMoodRail();
             renderCategoryRail();
             renderMenu();
           });
@@ -417,42 +566,77 @@
           const cardsHtml = catItems
             .map(function (item) {
               const inCartQty = countItemInCart(item.id);
+              const justAdded = state.lastAddedItemId === item.id ? ' is-just-added' : '';
               const badgeHtml = item.badge
                 ? '<span class="item-badge">★ ' + escapeHtml(item.badge) + '</span>'
                 : '';
-              const inCartHtml =
-                inCartQty > 0
-                  ? '<span class="in-cart-pill">Đã chọn ' + inCartQty + '</span>'
-                  : '';
               const customizeLabel = item.hasTempOption
                 ? 'Chọn Đá / Nóng · Ghi chú'
-                : item.isFood
-                ? 'Ghi chú món'
+                : item.isFood || item.noSugarIce
+                ? 'Ghi chú thêm'
                 : 'Tùy chỉnh ngọt / đá';
+
+              const actionControlHtml =
+                inCartQty > 0
+                  ? '<div class="card-inline-stepper" role="group" aria-label="Số lượng ' +
+                    escapeHtml(item.name) +
+                    '">' +
+                    '<button type="button" class="card-inline-stepper__btn" data-action="quick-dec" data-id="' +
+                    escapeHtml(item.id) +
+                    '" aria-label="Giảm ' +
+                    escapeHtml(item.name) +
+                    '">&minus;</button>' +
+                    '<span class="card-inline-stepper__val">' +
+                    inCartQty +
+                    '</span>' +
+                    '<button type="button" class="card-inline-stepper__btn card-inline-stepper__btn--plus" data-action="quick-add" data-id="' +
+                    escapeHtml(item.id) +
+                    '" aria-label="Thêm ' +
+                    escapeHtml(item.name) +
+                    '">+</button>' +
+                    '</div>'
+                  : '<button type="button" class="btn-quick-add" data-action="quick-add" data-id="' +
+                    escapeHtml(item.id) +
+                    '" aria-label="Thêm nhanh ' +
+                    escapeHtml(item.name) +
+                    '">+</button>';
 
               return (
                 '<article class="menu-card' +
                 (item.featured ? ' is-featured' : '') +
+                (inCartQty > 0 ? ' has-in-cart' : '') +
+                justAdded +
                 '" data-item-id="' +
                 escapeHtml(item.id) +
                 '">' +
                 '<div class="menu-card__top">' +
-                '<img class="menu-card__photo" src="./assets/images/menu/' + encodeURIComponent(item.id) +
-                '.webp" alt="" width="112" height="112" loading="lazy" decoding="async">' +
-                '<div>' +
-                '<div class="menu-card__name-row">' +
-                '<h4 class="menu-card__name">' +
+                '<button type="button" class="menu-card__photo-btn" data-action="customize" data-id="' +
+                escapeHtml(item.id) +
+                '" aria-label="Tùy chỉnh ' +
+                escapeHtml(item.name) +
+                '">' +
+                '<img class="menu-card__photo" src="./assets/images/menu/' +
+                encodeURIComponent(item.id) +
+                '.webp" alt="' +
+                escapeHtml(item.name) +
+                '" width="112" height="112" loading="lazy" decoding="async">' +
+                '</button>' +
+                '<div class="menu-card__info">' +
+                '<div class="menu-card__head-row">' +
+                '<h4 class="menu-card__name" data-action="customize" data-id="' +
+                escapeHtml(item.id) +
+                '">' +
                 escapeHtml(item.name) +
                 '</h4>' +
-                badgeHtml +
+                '<span class="menu-card__price">' +
+                formatVND(item.price) +
+                '</span>' +
                 '</div>' +
+                (badgeHtml ? '<div class="menu-card__badge-row">' + badgeHtml + '</div>' : '') +
                 '<p class="menu-card__desc">' +
                 escapeHtml(item.desc || '') +
                 '</p>' +
                 '</div>' +
-                '<span class="menu-card__price">' +
-                formatVND(item.price) +
-                '</span>' +
                 '</div>' +
                 '<div class="menu-card__bottom">' +
                 '<button type="button" class="btn-customize" data-action="customize" data-id="' +
@@ -461,12 +645,7 @@
                 customizeLabel +
                 '</button>' +
                 '<div class="menu-card__actions">' +
-                inCartHtml +
-                '<button type="button" class="btn-quick-add" data-action="quick-add" data-id="' +
-                escapeHtml(item.id) +
-                '" aria-label="Thêm nhanh ' +
-                escapeHtml(item.name) +
-                '">+</button>' +
+                actionControlHtml +
                 '</div>' +
                 '</div>' +
                 '</article>'
@@ -560,13 +739,43 @@
         });
       }
 
+      state.lastAddedItemId = item.id;
       saveCart();
-      updateCartUI();
+      updateCartUI(true);
+      renderTimeRitual();
       renderMenu();
+      setTimeout(function () {
+        if (state.lastAddedItemId === item.id) {
+          state.lastAddedItemId = '';
+        }
+      }, 650);
       showToast('Đã thêm ' + qty + ' ' + item.name.replace(/\s*\/\s*nóng/i, '') + ' vào khay');
     }
 
-    function updateCartUI() {
+    function decrementItemFromCart(itemId) {
+      for (let i = state.cart.length - 1; i >= 0; i--) {
+        if (state.cart[i].itemId === itemId) {
+          state.cart[i].qty -= 1;
+          if (state.cart[i].qty <= 0) {
+            state.cart.splice(i, 1);
+          }
+          saveCart();
+          updateCartUI(true);
+          renderTimeRitual();
+          renderMenu();
+          return;
+        }
+      }
+    }
+
+    function triggerBump(el) {
+      if (!el) return;
+      el.classList.remove('is-bumping');
+      void el.offsetWidth;
+      el.classList.add('is-bumping');
+    }
+
+    function updateCartUI(animate) {
       const totals = calculateCartTotals(state.cart);
       const headerCount = document.getElementById('headerCartCount');
       const floatingBar = document.getElementById('floatingOrderBar');
@@ -577,6 +786,10 @@
       if (floatingBar) floatingBar.hidden = totals.count === 0;
       if (floatingCount) floatingCount.textContent = totals.count + ' món';
       if (floatingTotal) floatingTotal.textContent = formatVND(totals.total);
+      if (animate) {
+        triggerBump(headerCount);
+        triggerBump(floatingCount);
+      }
     }
 
     // Modal tùy chỉnh món
@@ -598,9 +811,26 @@
       document.getElementById('customizeItemCategory').textContent = cat ? cat.name : '';
       document.getElementById('customizeItemTitle').textContent = item.name;
       document.getElementById('customizeItemPrice').textContent = formatVND(item.price);
+      const photoEl = document.getElementById('customizeItemPhoto');
+      if (photoEl) {
+        photoEl.src = './assets/images/menu/' + encodeURIComponent(item.id) + '.webp';
+        photoEl.alt = item.name;
+      }
+      const tasteBox = document.getElementById('customizeTasteTags');
+      if (tasteBox) {
+        const notes =
+          item.tasteNotes ||
+          (DATA.categoryTasteNotes && DATA.categoryTasteNotes[item.categoryId]) ||
+          [];
+        tasteBox.innerHTML = notes
+          .map((n) => '<span class="taste-tag">' + escapeHtml(n) + '</span>')
+          .join('');
+      }
       document.getElementById('customNoteInput').value = '';
       document.getElementById('customQtyValue').textContent = '1';
 
+      const toastEl = document.getElementById('toastMsg');
+      if (toastEl) toastEl.hidden = true;
       renderCustomizeChoices();
       document.getElementById('customizeModal').hidden = false;
     }
@@ -728,6 +958,9 @@
             '<div class="order-row" data-key="' +
             escapeHtml(entry.key) +
             '">' +
+            '<img class="order-row__thumb" src="./assets/images/menu/' +
+            encodeURIComponent(entry.itemId) +
+            '.webp" alt="" width="48" height="48" loading="lazy" decoding="async" />' +
             '<div class="order-row__info">' +
             '<strong>' +
             escapeHtml(entry.name) +
@@ -844,9 +1077,16 @@
           if (totalEl) totalEl.textContent = formatVND(totals.total);
           const cleanTransfer = normalizeVietnamese(state.tableName || 'Tai quan')
             .replace(/[^a-z0-9 ]+/g, '')
+            .trim()
             .toUpperCase();
+          state.lastPaymentRawAmount = totals.total;
+          state.lastPaymentTransferNote = (cleanTransfer || 'TAI QUAN') + ' 20TH08';
           if (hintEl) {
-            hintEl.textContent = 'Nội dung gợi ý: ' + cleanTransfer + ' 20TH08';
+            hintEl.textContent = 'Nội dung gợi ý: ' + state.lastPaymentTransferNote;
+          }
+          const copyAmtBtn = document.getElementById('copyPayAmountBtn');
+          if (copyAmtBtn) {
+            copyAmtBtn.textContent = 'Chép số tiền (' + totals.total + ')';
           }
         } else {
           banner.hidden = true;
@@ -856,16 +1096,21 @@
       payModal.hidden = false;
     }
 
-    // Render Gallery & Lightbox
+    // Render Gallery & Lightbox (kèm đánh số Editorial kiểu Pentagram)
     function renderGallery() {
       const grid = document.getElementById('galleryGrid');
       if (!grid) return;
+      const total = DATA.gallery.length;
       grid.innerHTML = DATA.gallery
         .map(function (g, idx) {
+          const numStr = '0' + (idx + 1) + ' / 0' + total;
           return (
             '<div class="gallery-item" role="button" tabindex="0" data-gallery-idx="' +
             idx +
             '">' +
+            '<span class="gallery-item__index">' +
+            numStr +
+            '</span>' +
             '<img src="' +
             escapeHtml(g.src) +
             '" alt="' +
@@ -883,6 +1128,35 @@
           );
         })
         .join('');
+    }
+
+    // Hiệu ứng cuộn mượt tinh tế (cảm hứng Apple / Framer, tự tắt khi quét QR gọn)
+    function initScrollReveal() {
+      const targets = document.querySelectorAll(
+        '#khong-gian, #acoustic, #chi-duong, #qr-studio'
+      );
+      if (!targets.length) return;
+      if (
+        document.body.classList.contains('qr-compact-mode') ||
+        typeof root.IntersectionObserver !== 'function' ||
+        (root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      ) {
+        targets.forEach((el) => el.classList.add('is-revealed'));
+        return;
+      }
+      targets.forEach((el) => el.classList.add('reveal-on-scroll'));
+      const obs = new root.IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      );
+      targets.forEach((el) => obs.observe(el));
     }
 
     function openLightbox(src, caption) {
@@ -1340,13 +1614,27 @@
         });
       }
 
-      // Chuyển tab nhóm món
+      // Chuyển tab nhóm món & bộ lọc theo gu
       const rail = document.getElementById('categoryRail');
       if (rail) {
         rail.addEventListener('click', function (e) {
           const pill = e.target.closest('[data-filter]');
           if (!pill) return;
           state.activeFilter = pill.getAttribute('data-filter') || 'all';
+          renderMoodRail();
+          renderCategoryRail();
+          renderMenu();
+        });
+      }
+
+      const moodRail = document.getElementById('moodFilterRail');
+      if (moodRail) {
+        moodRail.addEventListener('click', function (e) {
+          const chip = e.target.closest('[data-mood]');
+          if (!chip) return;
+          const moodId = chip.getAttribute('data-mood');
+          state.activeFilter = state.activeFilter === moodId ? 'all' : moodId;
+          renderMoodRail();
           renderCategoryRail();
           renderMenu();
         });
@@ -1372,23 +1660,31 @@
         });
       }
 
-      // Click trên thẻ món (Thêm nhanh hoặc Tùy chỉnh)
+      // Click trên thẻ món & khối gợi ý khung giờ (Thêm nhanh, Giảm nhanh hoặc Tùy chỉnh)
+      function handleMenuActionClick(e) {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const act = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        const item = DATA.items.find((x) => x.id === id);
+        if (!item) return;
+
+        if (act === 'quick-add') {
+          addItemToCart(item, null, 1);
+        } else if (act === 'quick-dec') {
+          decrementItemFromCart(id);
+        } else if (act === 'customize') {
+          openCustomizeModal(id);
+        }
+      }
+
       const menuContainer = document.getElementById('menuContainer');
       if (menuContainer) {
-        menuContainer.addEventListener('click', function (e) {
-          const btn = e.target.closest('[data-action]');
-          if (!btn) return;
-          const act = btn.getAttribute('data-action');
-          const id = btn.getAttribute('data-id');
-          const item = DATA.items.find((x) => x.id === id);
-          if (!item) return;
-
-          if (act === 'quick-add') {
-            addItemToCart(item, null, 1);
-          } else if (act === 'customize') {
-            openCustomizeModal(id);
-          }
-        });
+        menuContainer.addEventListener('click', handleMenuActionClick);
+      }
+      const ritualBox = document.getElementById('timeRitualBox');
+      if (ritualBox) {
+        ritualBox.addEventListener('click', handleMenuActionClick);
       }
 
       // Sự kiện trong Modal Tùy chỉnh
@@ -1474,7 +1770,8 @@
           if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
         }
         saveCart();
-        updateCartUI();
+        updateCartUI(true);
+        renderTimeRitual();
         renderOrderDrawer();
         renderMenu();
       });
@@ -1483,6 +1780,7 @@
         state.cart = [];
         saveCart();
         updateCartUI();
+        renderTimeRitual();
         renderOrderDrawer();
         renderMenu();
         showToast('Đã làm mới khay món');
@@ -1542,6 +1840,27 @@
       if (payModal) {
         payModal.addEventListener('click', function (e) {
           if (e.target === payModal) payModal.hidden = true;
+        });
+      }
+
+      const copyAmtBtn = document.getElementById('copyPayAmountBtn');
+      if (copyAmtBtn) {
+        copyAmtBtn.addEventListener('click', function () {
+          if (state.lastPaymentRawAmount > 0) {
+            copyText(
+              String(state.lastPaymentRawAmount),
+              'Đã chép số tiền: ' + state.lastPaymentRawAmount
+            );
+          }
+        });
+      }
+      const copyNoteBtn = document.getElementById('copyPayNoteBtn');
+      if (copyNoteBtn) {
+        copyNoteBtn.addEventListener('click', function () {
+          copyText(
+            state.lastPaymentTransferNote,
+            'Đã chép nội dung CK: ' + state.lastPaymentTransferNote
+          );
         });
       }
 
@@ -1619,12 +1938,16 @@
 
     updateOpenStatus();
     applyUrlParams();
+    initQuickGuide();
+    renderTimeRitual();
+    renderMoodRail();
     renderCategoryRail();
     renderMenu();
     renderGallery();
     updateCartUI();
     bindEvents();
     renderStandeePreview();
+    initScrollReveal();
   }
 
   if (typeof document !== 'undefined') {
@@ -1638,6 +1961,7 @@
   return {
     normalizeVietnamese,
     formatVND,
+    getRitualForHour,
     filterMenuItems,
     makeCartKey,
     calculateCartTotals,

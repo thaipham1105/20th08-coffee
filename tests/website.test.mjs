@@ -82,6 +82,21 @@ test('Tìm kiếm tiếng Việt không dấu và bộ lọc hoạt động chu�
   const q3 = cafeApp.filterMenuItems(cafeData.items, 'under30', '');
   assert.ok(q3.every((i) => i.price <= 30000));
   assert.equal(q3.length, 7); // 5 món nhóm coffee + sữa chua đá 30k + bánh tráng muối ớt 15k = 7 món
+
+  // Kiểm tra bộ lọc Gu & Tâm trạng kiểu Airbnb (moodFilters)
+  const moodRefresh = cafeApp.filterMenuItems(
+    cafeData.items,
+    'mood-refresh',
+    '',
+    cafeData.moodFilters
+  );
+  assert.equal(moodRefresh.length, 11);
+  assert.ok(moodRefresh.some((i) => i.id === 'tra-qua-mong'));
+
+  // Kiểm tra gợi ý theo khung giờ kiểu Aesop (timeRituals)
+  assert.equal(cafeApp.getRitualForHour(cafeData.timeRituals, 8.5).id, 'morning');
+  assert.equal(cafeApp.getRitualForHour(cafeData.timeRituals, 14.0).id, 'afternoon');
+  assert.equal(cafeApp.getRitualForHour(cafeData.timeRituals, 20.5).id, 'evening');
 });
 
 test('Tính toán tổng khay món và xuất phiếu gọi món chính xác', () => {

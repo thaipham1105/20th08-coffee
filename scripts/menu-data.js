@@ -83,6 +83,105 @@
       toppings: []
     },
 
+    // Bộ lọc theo Gu & Tâm trạng (lấy cảm hứng từ Airbnb Discovery)
+    moodFilters: [
+      {
+        id: 'mood-refresh',
+        name: 'Giải nhiệt trưa nắng',
+        icon: '☀️',
+        itemIds: [
+          'tra-qua-mong',
+          'tra-luu-do',
+          'tra-oi-hong',
+          'tra-dua-luoi-la-dua',
+          'tra-dao-mat-ong',
+          'ep-coc-xi-muoi',
+          'ep-cam',
+          'ep-thom',
+          'ep-dua-hau',
+          'dua-tuoi',
+          'sc-da'
+        ]
+      },
+      {
+        id: 'mood-awake',
+        name: 'Tỉnh táo & Đậm vị',
+        icon: '☕',
+        itemIds: ['cf-den', 'cf-sua', 'cf-muoi', 'bac-xiu', 'redbull', 'ts-o-long']
+      },
+      {
+        id: 'mood-light',
+        name: 'Thanh nhẹ · Ít béo',
+        icon: '🌿',
+        itemIds: [
+          'tra-nhan-huong-lai',
+          'tra-vai-hoa-hong',
+          'tra-dau-tay',
+          'ep-ca-rot',
+          'dua-tuoi',
+          'sc-viet-quat',
+          'sc-dau'
+        ]
+      },
+      {
+        id: 'mood-acoustic',
+        name: 'Nhâm nhi đêm Acoustic',
+        icon: '🎸',
+        itemIds: [
+          'banh-trang-met',
+          'banh-trang-muoi-ot',
+          'matcha-latte',
+          'cacao-latte',
+          'caramel-latte',
+          'khoai-mon-latte',
+          'ts-pho-mai-dam',
+          'tra-vai-hoa-hong'
+        ]
+      }
+    ],
+
+    // Gợi ý thức uống theo khung giờ thực tế tại vườn (lấy cảm hứng từ Aesop Sensory Storytelling)
+    timeRituals: [
+      {
+        id: 'morning',
+        fromHour: 5,
+        toHour: 11,
+        badge: '☀️ Buổi sáng tại vườn · 06:30 – 11:00',
+        title: 'Nắng sớm xuyên kẽ lá & hương cà phê rang mộc',
+        desc: 'Khoảng sân gỗ buổi sáng mát lành rất hợp với một ly cà phê đậm vị hoặc bạc xỉu kem béo nhẹ nhàng.',
+        itemIds: ['cf-muoi', 'cf-sua', 'bac-xiu']
+      },
+      {
+        id: 'afternoon',
+        fromHour: 11,
+        toHour: 17.5,
+        badge: '🌿 Trưa & Chiều dưới tán cây · 11:00 – 17:30',
+        title: 'Dịu mát cơn nắng cùng trà trái cây & ép tươi',
+        desc: 'Ngồi dưới bóng cây cổ thụ, gọi một ly trà thanh mát hoặc nước ép cóc xí muội chua ngọt là sảng khoái tức thì.',
+        itemIds: ['tra-qua-mong', 'tra-dua-luoi-la-dua', 'ep-coc-xi-muoi']
+      },
+      {
+        id: 'evening',
+        fromHour: 17.5,
+        toHour: 24,
+        badge: '🏮 Đêm đèn lồng & Acoustic · 17:30 – 22:30',
+        title: 'Chút ngọt êm ấm áp cho buổi tối thong thả',
+        desc: 'Khi khu vườn lên đèn mây tre, khách quen thường chọn Latte sánh mịn, trà hoa thơm dịu cùng mẹt bánh tráng rôm rả.',
+        itemIds: ['matcha-latte', 'ts-pho-mai-dam', 'banh-trang-met']
+      }
+    ],
+
+    // Hồ sơ hương vị (Taste Notes) hiển thị khi chạm xem chi tiết món
+    categoryTasteNotes: {
+      coffee: ['Hạt rang mộc đậm', 'Thơm nồng tự nhiên', 'Chuẩn gu Sài Gòn'],
+      latte: ['Sữa tươi sánh mịn', 'Ngọt dịu vừa vặn', 'Hậu béo êm'],
+      tea: ['Nền trà thanh khiết', 'Trái cây tươi mát', 'Giải nhiệt nhanh'],
+      milktea: ['Đậm hương cốt trà', 'Béo thơm không ngấy', 'Dễ uống'],
+      yaourt: ['Lên men dịu mát', 'Chua ngọt cân bằng', 'Tốt cho tiêu hóa'],
+      juice: ['Ép tươi nguyên chất', 'Ngọt lành tự nhiên', 'Giàu vitamin'],
+      snack: ['Đậm đà bắt vị', 'Làm mới khi gọi', 'Hợp nhâm nhi nhóm']
+    },
+
     categories: [
       {
         id: 'coffee',

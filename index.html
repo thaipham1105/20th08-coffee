@@ -283,6 +283,23 @@
           </div>
         </div>
 
+        <!-- Dải hướng dẫn 3 bước gọn trực quan (cảm hứng Duolingo Onboarding) -->
+        <div class="quick-guide-bar" id="quickGuideBar">
+          <div class="quick-guide-bar__steps">
+            <span class="guide-step"><strong>1</strong> Chạm món để chỉnh ngọt/đá</span>
+            <span class="guide-sep" aria-hidden="true">&rarr;</span>
+            <span class="guide-step"><strong>2</strong> Mở Khay đưa phiếu chữ to cho nhân viên</span>
+            <span class="guide-sep" aria-hidden="true">&rarr;</span>
+            <span class="guide-step"><strong>3</strong> Bấm QR Thanh toán chép sẵn số tiền</span>
+          </div>
+          <button type="button" class="quick-guide-bar__close" id="dismissGuideBtn" aria-label="Ẩn hướng dẫn">&times;</button>
+        </div>
+
+        <!-- Gợi ý theo khung giờ thực tế tại vườn (cảm hứng Aesop Sensory Ritual) -->
+        <div class="ritual-spotlight" id="timeRitualBox">
+          <!-- Render động theo khung giờ sáng / chiều / tối từ app.js -->
+        </div>
+
         <!-- Thanh tìm kiếm & lọc nhóm món dính trên đầu khi cuộn -->
         <div class="menu-controls" id="menuControls">
           <div class="search-box">
@@ -300,6 +317,11 @@
             <button type="button" id="clearSearchBtn" class="search-box__clear" hidden aria-label="Xóa từ khóa">
               &times;
             </button>
+          </div>
+
+          <!-- Bộ lọc Gu & Tâm trạng 1 chạm (cảm hứng Airbnb Discovery) -->
+          <div class="mood-rail" id="moodFilterRail" aria-label="Gợi ý theo tâm trạng và khung giờ">
+            <!-- Render động từ moodFilters -->
           </div>
 
           <div class="category-rail" id="categoryRail" role="tablist" aria-label="Nhóm món thực đơn">
@@ -596,11 +618,20 @@
   <!-- MODAL TÙY CHỈNH LY NƯỚC (ĐÁ/NÓNG, NGỌT, ĐÁ, GHI CHÚ) -->
   <div class="modal-backdrop no-print" id="customizeModal" hidden role="dialog" aria-modal="true" aria-labelledby="customizeItemTitle">
     <div class="modal-sheet">
-      <div class="modal-sheet__header">
-        <div>
+      <div class="modal-sheet__header modal-sheet__header--media">
+        <img
+          id="customizeItemPhoto"
+          class="modal-item-photo"
+          src="./assets/images/menu/cf-muoi.webp"
+          alt=""
+          width="84"
+          height="84"
+        />
+        <div class="modal-item-meta">
           <span class="section-eyebrow" id="customizeItemCategory">Cà phê</span>
           <h3 id="customizeItemTitle">Cà phê muối</h3>
           <p class="modal-price" id="customizeItemPrice">30.000đ</p>
+          <div class="taste-tags" id="customizeTasteTags"></div>
         </div>
         <button type="button" class="btn-icon-close" id="closeCustomizeBtn" aria-label="Đóng">&times;</button>
       </div>
@@ -744,6 +775,14 @@
             <strong id="paymentTotalAmount">0đ</strong>
           </div>
           <small id="paymentTransferHint">Nội dung gợi ý: Thanh toan 20th08</small>
+          <div class="payment-copy-actions">
+            <button type="button" class="pay-copy-chip" id="copyPayAmountBtn">
+              Chép số tiền
+            </button>
+            <button type="button" class="pay-copy-chip" id="copyPayNoteBtn">
+              Chép nội dung CK
+            </button>
+          </div>
         </div>
 
         <div class="payment-qr-frame">

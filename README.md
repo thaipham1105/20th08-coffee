@@ -1,0 +1,20 @@
+# 20th08 Coffee — Website Quán & Thực Đơn QR Online
+
+- **Website chính thức (HTTPS miễn phí):** https://thaipham1105.github.io/20th08-coffee/
+- **Link mẫu khách quét QR tại Bàn 01:** https://thaipham1105.github.io/20th08-coffee/?t=B%C3%A0n+01
+- **Địa chỉ tiệm:** `20 Vườn Lài nối dài, Phường An Phú Đông, Quận 12, TP.HCM`
+
+## 1. Tính năng nổi bật
+- **Đồng bộ nhận diện thương hiệu:** Tông kem giấy mộc (`#F6F1E7`), nâu cà phê đậm (`#3A2315`), xanh lá cây cổ thụ (`#2F4B32`) và ánh vàng đèn lồng Acoustic (`#C67B3E`), dùng trực tiếp Logo tròn `20th08` và bộ ảnh không gian thật tại quán.
+- **Thực đơn QR tương tác (33 món chuẩn giá gốc 15k – 40k):**
+  - Tìm kiếm tức thì hỗ trợ **gõ tiếng Việt không dấu** (`ca phe muoi`, `oi hong`, `dua luoi`, `banh trang`...).
+  - Bộ lọc nhóm món, `Món tủ nên thử` và `Từ 15k – 30k` kèm bộ icon SVG nét mảnh đồng bộ với tách cà phê trên Logo.
+  - Tùy chỉnh từng món: chọn **Uống Đá / Uống Nóng**, mức độ ngọt, lượng đá và ghi chú pha chế.
+- **Khay món tạm tính, Phiếu chữ to & Mã QR Thanh toán (MoMo & 50+ Ngân hàng):**
+  - Khách chọn món cho cả nhóm, xem tổng tiền minh bạch rồi mở **Màn hình chữ to rõ** đưa nhân viên hoặc bấm **Mã QR Chuyển khoản** (`20TH08 COFFEE · MoMo QR Thế hệ 2.0 & VietQR 50+ Ngân hàng`) ngay trên điện thoại.
+- **Trình tạo & In Thẻ QR Đặt Bàn (2 mẫu in sẵn trong `in-the-qr/`):**
+  - **Thẻ Đôi 2-trong-1 (Khuyên dùng):** Gồm cả `1. Quét xem Menu & Chọn món` (theo từng số bàn) + `2. Quét Thanh toán MoMo & 50+ Ngân hàng` + mật khẩu Wi-Fi `2008 / 20082008`.
+  - **Thẻ Đơn Đứng:** Gọn nhẹ 1 mã Menu QR + mật khẩu Wi-Fi.
+
+## 2. Cách chỉnh sửa Menu / Giá / Thông tin quán
+Mở tệp [`scripts/menu-data.js`](./scripts/menu-data.js), chỉnh giá hoặc thêm món mới rồi commit & `git push origin main` — GitHub Pages sẽ tự động cập nhật website sau khoảng 20–30 giây.

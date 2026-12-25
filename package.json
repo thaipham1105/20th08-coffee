@@ -1,0 +1,9 @@
+{
+  "name": "20th08-coffee-website",
+  "version": "1.0.0",
+  "description": "Website quán cà phê sân vườn & Thực đơn QR Online cho 20th08 Coffee (20 Vườn Lài nối dài, An Phú Đông, Q.12)",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-timeout=30000 tests/*.test.mjs"
+  }
+}

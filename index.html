@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>20th08 Coffee — Tiệm Cà Phê Sân Vườn & Thực Đơn QR Online</title>
+  <meta
+    name="description"
+    content="20th08 Coffee — Tiệm cà phê sân vườn cây xanh & đêm nhạc Acoustic tại 20 Vườn Lài nối dài, An Phú Đông, Quận 12. Xem thực đơn QR online giá từ 15k – 40k."
+  />
+  <meta name="theme-color" content="#F6F1E7" />
+  <meta property="og:title" content="20th08 Coffee — Tiệm Cà Phê Sân Vườn & Acoustic" />
+  <meta
+    property="og:description"
+    content="Góc sân vườn dưới tán cây cổ thụ, đêm nhạc Acoustic ấm áp & thực đơn 15k – 40k tại 20 Vườn Lài nối dài, An Phú Đông, Q.12."
+  />
+  <meta property="og:url" content="https://thaipham1105.github.io/20th08-coffee/" />
+  <meta property="og:image" content="https://thaipham1105.github.io/20th08-coffee/assets/images/logo.png" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://thaipham1105.github.io/20th08-coffee/" />
+  <link rel="icon" type="image/png" href="./assets/images/logo.png" />
+
+  <!-- Google Fonts hỗ trợ đầy đủ dấu Tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Họa tiết lá bóng nắng chìm tinh tế -->
+  <div class="ambient-leaf ambient-leaf--tl" aria-hidden="true"></div>
+  <div class="ambient-leaf ambient-leaf--br" aria-hidden="true"></div>
+
+  <!-- Dải nhận diện khi khách quét mã QR tại bàn -->
+  <div id="tableQrBanner" class="table-qr-banner" hidden>
+    <div class="container table-qr-banner__inner">
+      <div class="table-qr-banner__left">
+        <span class="table-qr-banner__dot"></span>
+        <span>
+          Xin chào! Bạn đang xem thực đơn <strong id="bannerTableLabel">tại quán</strong>
+        </span>
+      </div>
+      <div class="table-qr-banner__actions">
+        <button type="button" class="chip-action" id="bannerCopyWifiBtn">
+          Wi-Fi: <strong>2008</strong> · Chép Pass
+        </button>
+        <button type="button" class="chip-action" id="bannerPayQrBtn">
+          QR Thanh toán
+        </button>
+        <button type="button" class="chip-action chip-action--ghost" id="bannerExitQrBtn" title="Xem toàn bộ trang giới thiệu quán">
+          Xem trang quán
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thanh điều hướng dính -->
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand-lockup" aria-label="Trang chủ 20th08 Coffee">
+        <img src="./assets/images/logo.png" alt="Logo 20th08 Tiệm Cà Phê" class="brand-lockup__logo" />
+        <div class="brand-lockup__text">
+          <span class="brand-lockup__title">20<sup>th</sup>08 <small>Coffee</small></span>
+          <span class="brand-lockup__sub">Tiệm cà phê sân vườn · An Phú Đông</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="#thuc-don">Thực đơn QR</a>
+        <a href="#khong-gian">Không gian</a>
+        <a href="#acoustic">Đêm nhạc Acoustic</a>
+        <a href="#chi-duong">Chỉ đường</a>
+        <a href="#qr-studio">Mã QR Bàn</a>
+      </nav>
+
+      <div class="site-header__cta">
+        <button type="button" class="btn-wifi-mini" id="headerWifiBtn" title="Sao chép mật khẩu Wi-Fi 20082008">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M2 8.82a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.5 16.429a5 5 0 0 1 7 0M12 20h.01" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Wi-Fi</span>
+        </button>
+        <button type="button" class="btn-pay-mini" id="headerPayQrBtn" title="Mở mã QR Thanh toán (MoMo & 50+ Ngân hàng)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>QR Thanh toán</span>
+        </button>
+        <button type="button" class="btn-cart-top" id="headerCartBtn" aria-label="Mở khay món đã chọn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Z" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 2v3M10 2v3M14 2v3" stroke-linecap="round"/>
+          </svg>
+          <span>Khay món</span>
+          <span class="cart-badge" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="no-print">
+    <!-- HERO SECTION -->
+    <section class="hero" id="gioi-thieu">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="status-pill" id="openStatusPill">
+            <span class="status-pill__dot"></span>
+            <span id="openStatusText">Đang mở cửa · 06:30 – 22:30</span>
+          </div>
+
+          <h1 class="hero__title">
+            Ngồi dưới bóng cây xanh,<br />
+            <em>để thời gian trôi chậm lại.</em>
+          </h1>
+
+          <p class="hero__quote">
+            “Hạnh phúc đôi khi chỉ là ngồi dưới bóng râm, nhâm nhi ly cà phê quen và lắng nghe vài giai điệu Acoustic dịu lòng giữa khu vườn nhỏ An Phú Đông.”
+          </p>
+
+          <div class="hero__highlights">
+            <div class="highlight-tag">
+              <span class="highlight-tag__icon">🌿</span>
+              <span>Sân vườn cây cổ thụ</span>
+            </div>
+            <div class="highlight-tag">
+              <span class="highlight-tag__icon">🎸</span>
+              <span>Đêm nhạc Acoustic</span>
+            </div>
+            <div class="highlight-tag">
+              <span class="highlight-tag__icon">☕</span>
+              <span>Menu 15k – 40k</span>
+            </div>
+          </div>
+
+          <div class="hero__actions">
+            <a href="#thuc-don" class="btn btn--primary">
+              <span>Xem Thực Đơn &amp; Chọn Món</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=20+V%C6%B0%E1%BB%9Dn+L%C3%A0i+n%E1%BB%91i+d%C3%A0i%2C+An+Ph%C3%BA+%C4%90%C3%B4ng%2C+Qu%E1%BA%ADn+12%2C+TP.HCM"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 21s-7-5.75-7-11a7 7 0 1 1 14 0c0 5.25-7 11-7 11Z" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              <span>Chỉ đường Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero-photo-main">
+            <img
+              src="./assets/images/gallery/san-vuon-tan-cay.jpg"
+              alt="Không gian sân vườn 20th08 Coffee dưới tán cây cổ thụ"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="hero-photo-sub">
+            <img
+              src="./assets/images/gallery/den-long-acoustic.jpg"
+              alt="Ánh đèn lồng buổi tối tại 20th08 Coffee"
+            />
+            <span class="hero-photo-sub__caption">Đêm đèn lồng &amp; Acoustic</span>
+          </div>
+          <div class="hero-stamp" aria-hidden="true">
+            <img src="./assets/images/logo.png" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THANH TIỆN ÍCH NHANH TẠI QUÁN -->
+    <section class="utility-strip" aria-label="Tiện ích nhanh tại quán">
+      <div class="container utility-strip__grid">
+        <div class="utility-card">
+          <div class="utility-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M2 8.82a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.5 16.429a5 5 0 0 1 7 0M12 20h.01" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="utility-card__body">
+            <span class="utility-card__label">Wi-Fi miễn phí tại bàn</span>
+            <strong class="utility-card__value">Mạng: 2008 · Pass: 20082008</strong>
+          </div>
+          <button type="button" class="utility-card__btn" id="stripCopyWifiBtn">Chép Pass</button>
+        </div>
+
+        <div class="utility-card">
+          <div class="utility-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M12 21s-7-5.75-7-11a7 7 0 1 1 14 0c0 5.25-7 11-7 11Z" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+          </div>
+          <div class="utility-card__body">
+            <span class="utility-card__label">Địa chỉ tiệm</span>
+            <strong class="utility-card__value">20 Vườn Lài nối dài, An Phú Đông, Q.12</strong>
+          </div>
+          <a
+            href="#chi-duong"
+            class="utility-card__btn"
+          >Bản đồ</a>
+        </div>
+
+        <div class="utility-card">
+          <div class="utility-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="utility-card__body">
+            <span class="utility-card__label">Thanh toán chuyển khoản</span>
+            <strong class="utility-card__value">MoMo &amp; 50+ Ngân hàng</strong>
+          </div>
+          <button type="button" class="utility-card__btn" id="stripPayQrBtn">Mở QR</button>
+        </div>
+
+        <div class="utility-card">
+          <div class="utility-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="utility-card__body">
+            <span class="utility-card__label">Giữ bàn &amp; Lịch nhạc Acoustic</span>
+            <strong class="utility-card__value">20 Tháng 08 Coffee</strong>
+          </div>
+          <a
+            href="https://m.me/61597451717215"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="utility-card__btn"
+          >Nhắn tin</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC THỰC ĐƠN QR ONLINE -->
+    <section class="menu-section" id="thuc-don">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Thực đơn tại bàn &amp; mang về</span>
+            <h2 class="section-title">Menu 20<sup>th</sup>08 Coffee</h2>
+            <p class="section-desc">
+              Chọn món vào khay tạm tính để đưa nhân viên xem nhanh tại bàn/quầy, hoặc gửi đơn đặt trước qua Messenger.
+            </p>
+          </div>
+          <div class="section-head__actions">
+            <button type="button" class="btn-paper-menu" id="openPayQrFromMenuBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Mã QR Thanh toán</span>
+            </button>
+            <button type="button" class="btn-paper-menu" id="openOriginalMenuBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M7 8h10M7 12h6M7 16h8" stroke-linecap="round"/>
+              </svg>
+              <span>Xem tờ Menu giấy gốc</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Thanh tìm kiếm & lọc nhóm món dính trên đầu khi cuộn -->
+        <div class="menu-controls" id="menuControls">
+          <div class="search-box">
+            <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="menuSearchInput"
+              placeholder="Tìm món nhanh (vd: ca phe muoi, oi hong, banh trang...)"
+              autocomplete="off"
+              aria-label="Tìm kiếm món trong thực đơn"
+            />
+            <button type="button" id="clearSearchBtn" class="search-box__clear" hidden aria-label="Xóa từ khóa">
+              &times;
+            </button>
+          </div>
+
+          <div class="category-rail" id="categoryRail" role="tablist" aria-label="Nhóm món thực đơn">
+            <!-- Render động từ menu-data.js -->
+          </div>
+        </div>
+
+        <!-- Kết quả danh sách thực đơn -->
+        <div id="menuContainer" class="menu-groups">
+          <!-- Render động từ app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- KHÔNG GIAN QUÁN (ẢNH THẬT TẠI 20 VƯỜN LÀI NỐI DÀI) -->
+    <section class="gallery-section" id="khong-gian">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">Góc nhỏ bình yên ở An Phú Đông</span>
+            <h2 class="section-title">Không gian thật tại tiệm</h2>
+            <p class="section-desc">
+              Sàn gỗ mộc dưới tán cây rợp bóng, góc gương bầu trời phản chiếu mây xanh và khoảng sân sỏi thoáng đãng cho những buổi hẹn không vội vã.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-gallery" id="galleryGrid">
+          <!-- Render động từ gallery trong menu-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ĐÊM NHẠC ACOUSTIC -->
+    <section class="acoustic-section" id="acoustic">
+      <div class="container acoustic-card">
+        <div class="acoustic-card__content">
+          <span class="acoustic-badge">✨ Đêm Nhạc Acoustic Dưới Tán Cây</span>
+          <h2 class="acoustic-card__title">Khi khu vườn lên đèn lồng ấm &amp; tiếng đàn mộc ngân vang</h2>
+          <p class="acoustic-card__desc">
+            Buổi tối tại 20th08 mang một sắc thái rất khác — dịu dàng dưới ánh đèn mây tre và những bản Acoustic mộc mạc. Một nơi vừa đủ ấm để hẹn hò, vừa đủ thoáng để hội bạn ngồi trò chuyện thật lâu.
+          </p>
+          <ul class="acoustic-list">
+            <li>Không gian ngoài trời cây xanh mát mẻ, thoáng gió tự nhiên</li>
+            <li>Đồ uống &amp; bánh tráng mẹt nhâm nhi chỉ từ 15.000đ – 40.000đ</li>
+            <li>Theo dõi Fanpage &amp; TikTok để xem lịch đêm nhạc sớm nhất</li>
+          </ul>
+          <div class="acoustic-card__actions">
+            <a
+              href="https://www.facebook.com/profile.php?id=61597451717215"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--amber"
+            >
+              Xem lịch nhạc trên Fanpage
+            </a>
+            <a
+              href="https://www.tiktok.com/@20th08cafe"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--ghost-light"
+            >
+              Xem video TikTok @20th08cafe
+            </a>
+          </div>
+        </div>
+        <div class="acoustic-card__image">
+          <img
+            src="./assets/images/gallery/den-long-acoustic.jpg"
+            alt="Không gian đêm đèn lồng và nhạc Acoustic tại 20th08 Coffee"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- BẢN ĐỒ & CHỈ ĐƯỜNG -->
+    <section class="location-section" id="chi-duong">
+      <div class="container location-grid">
+        <div class="location-info">
+          <span class="section-eyebrow">Ghé thăm tiệm</span>
+          <h2 class="section-title">Chỉ đường đến 20<sup>th</sup>08</h2>
+
+          <div class="info-list">
+            <div class="info-item">
+              <strong>📍 Địa chỉ</strong>
+              <p>20 Vườn Lài nối dài, Phường An Phú Đông, Quận 12, TP.HCM</p>
+              <small class="info-note">
+                Mẹo tìm đường: Bấm nút "Mở Google Maps" bên dưới để định vị đúng <em>Vườn Lài nối dài (An Phú Đông, Q.12)</em>, tránh nhầm với đường Vườn Lài ở quận Tân Phú.
+              </small>
+            </div>
+            <div class="info-item">
+              <strong>🕒 Giờ mở cửa</strong>
+              <p id="locationHoursText">06:30 – 22:30 (Mở cửa mỗi ngày)</p>
+            </div>
+            <div class="info-item">
+              <strong>📶 Wi-Fi tại quán</strong>
+              <p>Tên mạng: <code>2008</code> · Mật khẩu: <code>20082008</code></p>
+            </div>
+            <div class="info-item">
+              <strong>💬 Kênh kết nối</strong>
+              <div class="social-pills">
+                <a href="https://www.facebook.com/profile.php?id=61597451717215" target="_blank" rel="noopener noreferrer">
+                  Facebook: 20 Tháng 08 Coffee
+                </a>
+                <a href="https://www.tiktok.com/@20th08cafe" target="_blank" rel="noopener noreferrer">
+                  TikTok: @20th08cafe
+                </a>
+                <a href="https://m.me/61597451717215" target="_blank" rel="noopener noreferrer">
+                  Messenger đặt bàn
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="location-actions">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=20+V%C6%B0%E1%BB%9Dn+L%C3%A0i+n%E1%BB%91i+d%C3%A0i%2C+An+Ph%C3%BA+%C4%90%C3%B4ng%2C+Qu%E1%BA%ADn+12%2C+TP.HCM"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+            >
+              Mở Google Maps dẫn đường
+            </a>
+          </div>
+        </div>
+
+        <div class="location-map-card">
+          <iframe
+            title="Bản đồ khu vực 20 Vườn Lài nối dài, An Phú Đông, Quận 12"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=106.6835%2C10.8605%2C106.6980%2C10.8700&amp;layer=mapnik&amp;marker=10.86519%2C106.69073"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div class="location-map-card__footer">
+            <span>📌 20 Vườn Lài nối dài, An Phú Đông, Quận 12</span>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=10.86519,106.69073"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Xem trên Google Maps &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BỘ TẠO THẺ QR ĐẶT BÀN CHO CHỦ QUÁN -->
+    <section class="qr-studio-section" id="qr-studio">
+      <div class="container">
+        <div class="qr-studio-box">
+          <div class="qr-studio-box__controls">
+            <span class="section-eyebrow">Công cụ in ấn dành cho quán</span>
+            <h2 class="section-title">Tạo &amp; In Thẻ QR Menu Đặt Bàn</h2>
+            <p class="section-desc">
+              Tự động tạo thẻ Standee đặt bàn đồng bộ Logo <strong>20th08</strong> kèm mật khẩu Wi-Fi. Khi khách quét mã, điện thoại sẽ mở thẳng vào khu vực Menu và ghi nhận đúng số bàn.
+            </p>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Địa chỉ Website chính thức của quán</span>
+                <input
+                  type="url"
+                  id="qrBaseUrlInput"
+                  value="https://thaipham1105.github.io/20th08-coffee/"
+                  placeholder="https://thaipham1105.github.io/20th08-coffee/"
+                />
+                <small>Khi khách quét, mã QR tự mở thẳng Menu gọn của đúng số bàn (<code>?t=Bàn 01</code>)</small>
+              </label>
+
+              <label class="field">
+                <span>Mẫu thẻ in đặt bàn</span>
+                <select id="qrCardStyleSelect">
+                  <option value="dual" selected>Thẻ Đôi 2-trong-1: Menu QR + QR Thanh Toán + Wi-Fi (Khuyên dùng)</option>
+                  <option value="single">Thẻ Đơn Đứng: Chỉ Menu QR + Wi-Fi</option>
+                </select>
+              </label>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Tên bàn / vị trí đặt QR</span>
+                  <input type="text" id="qrTableInput" value="Bàn 01" maxlength="24" />
+                </label>
+
+                <label class="field">
+                  <span>Số bàn muốn in hàng loạt (A4)</span>
+                  <select id="qrBatchCountSelect">
+                    <option value="4">4 bàn (Bàn 01 – Bàn 04)</option>
+                    <option value="8">8 bàn (Bàn 01 – Bàn 08)</option>
+                    <option value="12" selected>12 bàn (Bàn 01 – Bàn 12)</option>
+                    <option value="16">16 bàn (Bàn 01 – Bàn 16)</option>
+                    <option value="20">20 bàn (Bàn 01 – Bàn 20)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="qr-studio-actions">
+              <button type="button" class="btn btn--primary" id="downloadQrPngBtn">
+                Tải ảnh Thẻ QR này (PNG nét cao)
+              </button>
+              <button type="button" class="btn btn--outline" id="printBatchQrBtn">
+                In hàng loạt thẻ để bàn (A4)
+              </button>
+              <button type="button" class="btn btn--text" id="previewQrModeBtn">
+                Xem thử giao diện khi khách quét &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Bản xem trước Thẻ QR Đặt Bàn -->
+          <div class="qr-standee-preview-wrap">
+            <div class="qr-standee-card qr-standee-card--dual" id="qrStandeeCard">
+              <div class="qr-standee-card__top">
+                <div class="qr-standee-card__brand">
+                  <img src="./assets/images/logo.png" alt="Logo 20th08" class="qr-standee-card__logo" />
+                  <div class="qr-standee-card__brand-txt">
+                    <strong>20th08 Coffee</strong>
+                    <span>Tiệm Cà Phê Sân Vườn</span>
+                  </div>
+                </div>
+                <span class="qr-standee-card__table" id="standeeTableBadge">Bàn 01</span>
+              </div>
+
+              <div class="qr-standee-card__single-head" id="standeeSingleHead" hidden>
+                <div class="qr-standee-card__title">Quét mã xem Thực Đơn</div>
+                <div class="qr-standee-card__sub">Chọn món nhanh &amp; xem món tủ của tiệm</div>
+              </div>
+
+              <div class="qr-standee-card__dual-grid" id="standeeQrGrid">
+                <div class="qr-standee-pane">
+                  <span class="qr-standee-pane__step">1. XEM MENU &amp; CHỌN MÓN</span>
+                  <div class="qr-standee-card__code" id="standeeQrSvgBox" aria-live="polite"></div>
+                  <span class="qr-standee-pane__caption">Thực đơn 15k – 40k tại bàn</span>
+                </div>
+
+                <div class="qr-standee-pane qr-standee-pane--pay" id="standeePayPane">
+                  <span class="qr-standee-pane__step qr-standee-pane__step--pay">2. QUÉT THANH TOÁN</span>
+                  <div class="qr-standee-card__code qr-standee-card__code--pay">
+                    <img src="./assets/images/qr-thanh-toan-ma.png" alt="Mã QR Thanh toán 20TH08 COFFEE" />
+                  </div>
+                  <span class="qr-standee-pane__caption"><strong>20TH08 COFFEE</strong> · MoMo &amp; 50+ NH</span>
+                </div>
+              </div>
+
+              <div class="qr-standee-card__wifi">
+                <span>WIFI: <strong>2008</strong></span>
+                <span class="dot">•</span>
+                <span>PASS: <strong>20082008</strong></span>
+              </div>
+              <div class="qr-standee-card__addr">20 Vườn Lài nối dài, An Phú Đông, Q.12</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer no-print">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img src="./assets/images/logo.png" alt="20th08 Tiệm Cà Phê" />
+        <div>
+          <strong>20<sup>th</sup>08 Coffee — Tiệm Cà Phê</strong>
+          <p>20 Vườn Lài nối dài, Phường An Phú Đông, Quận 12, TP.HCM</p>
+        </div>
+      </div>
+      <div class="site-footer__links">
+        <a href="#thuc-don">Thực đơn</a>
+        <a href="#khong-gian">Không gian</a>
+        <a href="#qr-studio">In mã QR Bàn</a>
+        <a href="https://www.facebook.com/profile.php?id=61597451717215" target="_blank" rel="noopener noreferrer">Fanpage</a>
+        <a href="https://www.tiktok.com/@20th08cafe" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- THANH NỔI KHAY MÓN DƯỚI ĐÁY MÀN HÌNH -->
+  <div class="floating-order-bar no-print" id="floatingOrderBar" hidden>
+    <div class="floating-order-bar__inner">
+      <div class="floating-order-bar__summary" id="floatingBarOpenArea">
+        <span class="floating-order-bar__count" id="floatingCartCount">0 món</span>
+        <div class="floating-order-bar__price-wrap">
+          <small>Tạm tính tại bàn</small>
+          <strong id="floatingCartTotal">0đ</strong>
+        </div>
+      </div>
+      <button type="button" class="btn btn--primary btn--compact" id="openOrderDrawerBtn">
+        Xem khay món &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL TÙY CHỈNH LY NƯỚC (ĐÁ/NÓNG, NGỌT, ĐÁ, GHI CHÚ) -->
+  <div class="modal-backdrop no-print" id="customizeModal" hidden role="dialog" aria-modal="true" aria-labelledby="customizeItemTitle">
+    <div class="modal-sheet">
+      <div class="modal-sheet__header">
+        <div>
+          <span class="section-eyebrow" id="customizeItemCategory">Cà phê</span>
+          <h3 id="customizeItemTitle">Cà phê muối</h3>
+          <p class="modal-price" id="customizeItemPrice">30.000đ</p>
+        </div>
+        <button type="button" class="btn-icon-close" id="closeCustomizeBtn" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div class="modal-sheet__body">
+        <div class="option-group" id="tempOptionGroup" hidden>
+          <label class="option-group__label">Chọn Nóng / Đá</label>
+          <div class="choice-pills" id="tempChoices"></div>
+        </div>
+
+        <div class="option-group" id="sugarOptionGroup">
+          <label class="option-group__label">Mức độ ngọt</label>
+          <div class="choice-pills" id="sugarChoices"></div>
+        </div>
+
+        <div class="option-group" id="iceOptionGroup">
+          <label class="option-group__label">Lượng đá</label>
+          <div class="choice-pills" id="iceChoices"></div>
+        </div>
+
+        <div class="option-group" id="toppingOptionGroup" hidden>
+          <label class="option-group__label">Thêm Topping</label>
+          <div class="choice-pills" id="toppingChoices"></div>
+        </div>
+
+        <div class="option-group">
+          <label class="option-group__label" for="customNoteInput">Ghi chú thêm cho pha chế (tùy chọn)</label>
+          <input
+            type="text"
+            id="customNoteInput"
+            class="text-input"
+            placeholder="Ví dụ: ít sữa, để riêng phần kem, mang về..."
+            maxlength="80"
+          />
+        </div>
+      </div>
+
+      <div class="modal-sheet__footer">
+        <div class="qty-stepper">
+          <button type="button" id="customQtyMinus" aria-label="Giảm số lượng">&minus;</button>
+          <span id="customQtyValue">1</span>
+          <button type="button" id="customQtyPlus" aria-label="Tăng số lượng">+</button>
+        </div>
+        <button type="button" class="btn btn--primary modal-submit-btn" id="confirmCustomizeBtn">
+          Thêm vào khay · 30.000đ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NGĂN KÉO KHAY GỌI MÓN & MÀN HÌNH ĐƯA NHÂN VIÊN -->
+  <div class="modal-backdrop no-print" id="orderDrawerModal" hidden role="dialog" aria-modal="true" aria-labelledby="orderDrawerTitle">
+    <div class="modal-sheet modal-sheet--drawer">
+      <div class="modal-sheet__header">
+        <div>
+          <span class="section-eyebrow">Ghi món tiện lợi tại bàn</span>
+          <h3 id="orderDrawerTitle">Khay món của bạn</h3>
+        </div>
+        <button type="button" class="btn-icon-close" id="closeOrderDrawerBtn" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div class="modal-sheet__body">
+        <div class="drawer-table-bar">
+          <label for="orderTableInput">Vị trí bàn / Mang về:</label>
+          <input type="text" id="orderTableInput" placeholder="Ví dụ: Bàn 03 hoặc Mang về" maxlength="30" />
+        </div>
+
+        <div id="orderItemsList" class="order-items-list"></div>
+
+        <div class="order-note-box" id="orderGeneralNoteWrap">
+          <label for="orderGeneralNote">Ghi chú chung cả bàn:</label>
+          <input type="text" id="orderGeneralNote" class="text-input" placeholder="Ví dụ: cho xin thêm 2 ly trà đá..." maxlength="100" />
+        </div>
+      </div>
+
+      <div class="modal-sheet__footer modal-sheet__footer--stack">
+        <div class="order-total-row">
+          <span>Tổng cộng tạm tính (<span id="drawerTotalCount">0</span> món)</span>
+          <strong id="drawerTotalAmount">0đ</strong>
+        </div>
+        <div class="drawer-cta-grid">
+          <button type="button" class="btn btn--primary" id="showStaffScreenBtn">
+            Đưa màn hình cho nhân viên
+          </button>
+          <button type="button" class="btn btn--amber" id="drawerPayQrBtn">
+            Mã QR Chuyển khoản
+          </button>
+        </div>
+        <button type="button" class="btn btn--outline btn--compact" id="sendMessengerOrderBtn">
+          Chép đơn &amp; Gửi Messenger cho quán
+        </button>
+        <button type="button" class="btn-clear-order" id="clearOrderBtn">Xóa tất cả món trong khay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH CHỮ TO RÕ ĐƯA CHO NHÂN VIÊN TẠI BÀN / QUẦY -->
+  <div class="modal-backdrop no-print" id="staffScreenModal" hidden role="dialog" aria-modal="true" aria-labelledby="staffScreenTitle">
+    <div class="staff-card">
+      <div class="staff-card__top">
+        <div>
+          <span class="staff-card__tag">PHIẾU GỌI MÓN TẠI BÀN · 20th08 COFFEE</span>
+          <h3 id="staffScreenTitle">Bàn tại quán</h3>
+        </div>
+        <button type="button" class="btn-icon-close" id="closeStaffScreenBtn" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="staff-card__list" id="staffScreenList"></div>
+      <div class="staff-card__note" id="staffScreenGeneralNote" hidden></div>
+      <div class="staff-card__bottom">
+        <div>
+          <small>Tổng thanh toán tạm tính</small>
+          <strong id="staffScreenTotal">0đ</strong>
+        </div>
+        <div class="staff-card__actions">
+          <button type="button" class="btn btn--amber btn--compact" id="staffPayQrBtn">
+            QR Thanh toán
+          </button>
+          <button type="button" class="btn btn--outline btn--compact" id="copyOrderTextBtn">
+            Chép đơn
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MÃ QR THANH TOÁN CHUYỂN KHOẢN (MOMO & 50+ NGÂN HÀNG) -->
+  <div class="modal-backdrop no-print" id="paymentQrModal" hidden role="dialog" aria-modal="true" aria-labelledby="paymentQrTitle">
+    <div class="modal-sheet modal-sheet--payment">
+      <div class="modal-sheet__header">
+        <div>
+          <span class="section-eyebrow">MoMo QR Thế hệ 2.0 &amp; VietQR 50+ Ngân hàng</span>
+          <h3 id="paymentQrTitle">Thanh toán · 20TH08 COFFEE</h3>
+        </div>
+        <button type="button" class="btn-icon-close" id="closePaymentQrBtn" aria-label="Đóng">&times;</button>
+      </div>
+
+      <div class="modal-sheet__body payment-modal-body">
+        <div class="payment-summary-banner" id="paymentAmountBanner" hidden>
+          <div class="payment-summary-banner__row">
+            <span id="paymentTableLabel">Khách tại quán</span>
+            <strong id="paymentTotalAmount">0đ</strong>
+          </div>
+          <small id="paymentTransferHint">Nội dung gợi ý: Thanh toan 20th08</small>
+        </div>
+
+        <div class="payment-qr-frame">
+          <img
+            src="./assets/images/qr-thanh-toan.png"
+            alt="Mã QR Thanh toán 20TH08 COFFEE — MoMo QR Thế hệ 2.0 nhận tiền từ mọi Ví Điện Tử và 50+ Ngân hàng"
+          />
+        </div>
+
+        <p class="payment-help-note">
+          Quét trực tiếp bằng <strong>App Ngân hàng bất kỳ</strong> hoặc <strong>Ví MoMo</strong>. Nếu đang xem bằng chính điện thoại này, hãy bấm <strong>Tải ảnh QR về máy</strong> rồi chọn ảnh từ thư viện trong App Ngân hàng.
+        </p>
+      </div>
+
+      <div class="modal-sheet__footer modal-sheet__footer--stack">
+        <a
+          href="./assets/images/qr-thanh-toan.png"
+          download="QR-Thanh-Toan-20th08-Coffee.png"
+          class="btn btn--primary"
+          id="downloadPayQrBtn"
+        >
+          Tải ảnh QR về điện thoại
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX XEM ẢNH KHÔNG GIAN & TỜ MENU GIẤY GỐC -->
+  <div class="lightbox no-print" id="imageLightbox" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" class="lightbox__close" id="closeLightboxBtn" aria-label="Đóng ảnh">&times;</button>
+    <figure class="lightbox__figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- VÙNG CHỈ HIỆN KHI BẤM IN HÀNG LOẠT THẺ QR ĐẶT BÀN A4 -->
+  <section id="printBatchSheet" class="print-only" aria-hidden="true"></section>
+
+  <!-- TOAST THÔNG BÁO NHẸ -->
+  <div class="toast no-print" id="toastMsg" role="status" aria-live="polite" hidden></div>
+
+  <script src="./scripts/menu-data.js"></script>
+  <script src="./scripts/qr-gen.js"></script>
+  <script src="./scripts/app.js"></script>
+</body>
+</html>

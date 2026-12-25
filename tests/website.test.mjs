@@ -46,7 +46,7 @@ test('Dữ liệu thực đơn khớp đủ 33 món và đúng giá trên tờ M
 });
 
 test('Toàn bộ tài nguyên ảnh Logo, Menu gốc, QR Thanh toán và Gallery không gian đều tồn tại', () => {
-  assert.equal(cafeData.brand.siteUrl, 'https://thaipham1105.github.io/20th08-coffee/');
+  assert.equal(cafeData.brand.siteUrl, 'https://20th08.vn/');
   assert.equal(cafeData.brand.payment.merchantName, '20TH08 COFFEE');
 
   const requiredFiles = [
@@ -119,7 +119,7 @@ test('Tính toán tổng khay món và xuất phiếu gọi món chính xác', (
 
 test('Bộ sinh mã QR ISO/IEC 18004 tạo đúng cấu trúc Finder, Dark Module và giải mã chuẩn URL thật', () => {
   const url = cafeApp.buildQrMenuUrl(cafeData.brand.siteUrl, 'Bàn 01');
-  assert.equal(url, 'https://thaipham1105.github.io/20th08-coffee/?t=B%C3%A0n+01');
+  assert.equal(url, 'https://20th08.vn/?t=B%C3%A0n+01');
 
   const matrix = qrGen.createMatrix(url);
   assert.equal(matrix.size, matrix.version * 4 + 17);

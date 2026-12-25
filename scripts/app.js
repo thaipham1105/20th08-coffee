@@ -106,7 +106,7 @@
   function buildQrMenuUrl(baseUrl, tableName) {
     const defaultUrl =
       (root && root.CAFE_DATA && root.CAFE_DATA.brand && root.CAFE_DATA.brand.siteUrl) ||
-      'https://thaipham1105.github.io/20th08-coffee/';
+      'https://20th08.vn/';
     let cleanBase = String(baseUrl || '').trim();
     if (!cleanBase) {
       cleanBase = defaultUrl;
@@ -904,7 +904,7 @@
       if (root.location && /^https?:/i.test(root.location.href) && !/^(localhost|127\.)/i.test(root.location.hostname)) {
         return root.location.origin + root.location.pathname;
       }
-      return (DATA.brand && DATA.brand.siteUrl) || 'https://thaipham1105.github.io/20th08-coffee/';
+      return (DATA.brand && DATA.brand.siteUrl) || 'https://20th08.vn/';
     }
 
     function getQrCardStyle() {
@@ -1582,7 +1582,7 @@
       ) {
         qrBaseInput.value = root.location.origin + root.location.pathname;
       } else if (qrBaseInput && !qrBaseInput.value.trim()) {
-        qrBaseInput.value = DATA.brand.siteUrl || 'https://thaipham1105.github.io/20th08-coffee/';
+        qrBaseInput.value = DATA.brand.siteUrl || 'https://20th08.vn/';
       }
       if (qrBaseInput) qrBaseInput.addEventListener('input', renderStandeePreview);
       if (qrTableInput) qrTableInput.addEventListener('input', renderStandeePreview);

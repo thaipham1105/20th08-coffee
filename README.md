@@ -1,7 +1,7 @@
 # 20th08 Coffee — Website Quán & Thực Đơn QR Online
 
-- **Website chính thức (HTTPS miễn phí):** https://thaipham1105.github.io/20th08-coffee/
-- **Link mẫu khách quét QR tại Bàn 01:** https://thaipham1105.github.io/20th08-coffee/?t=B%C3%A0n+01
+- **Website chính thức (HTTPS miễn phí):** https://20th08.vn/
+- **Link mẫu khách quét QR tại Bàn 01:** https://20th08.vn/?t=B%C3%A0n+01
 - **Địa chỉ tiệm:** `20 Vườn Lài nối dài, Phường An Phú Đông, Quận 12, TP.HCM`
 
 ## 1. Tính năng nổi bật

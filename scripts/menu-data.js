@@ -27,7 +27,7 @@
       openHour: 6.5,
       closeHour: 22.5,
       priceRange: '15.000đ – 40.000đ',
-      siteUrl: 'https://thaipham1105.github.io/20th08-coffee/',
+      siteUrl: 'https://20th08.vn/',
       phone: '', // Anh điền SĐT hotline tại đây (ví dụ: '0909123456') để hiện nút Gọi điện
       wifi: {
         ssid: '2008',

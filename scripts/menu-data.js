@@ -28,7 +28,8 @@
       closeHour: 22.5,
       priceRange: '15.000đ – 40.000đ',
       siteUrl: 'https://20th08.vn/',
-      phone: '', // Anh điền SĐT hotline tại đây (ví dụ: '0909123456') để hiện nút Gọi điện
+      phone: '0967333239', // Đổi số tại đây: mọi nút Gọi trên web tự đổi theo
+      zalo: '0967333239', // Số Zalo nhận tin nhắn & đơn của khách
       wifi: {
         ssid: '2008',
         pass: '20082008'
@@ -46,10 +47,16 @@
         messenger: 'https://m.me/61597451717215',
         tiktok: 'https://www.tiktok.com/@20th08cafe',
         tiktokHandle: '@20th08cafe',
+        // Mã địa điểm của ghim "20TH08 coffee" trên Google Maps (anh Thái xác nhận đúng vị trí 25/12/2026).
+        // Dùng mã này thay cho tìm theo địa chỉ, vì tìm địa chỉ sẽ ra một điểm khác cách quán 750 m.
+        googlePlaceId: 'ChIJPT19ZAApdTER8GHzc95B1RA',
         googleMaps:
-          'https://www.google.com/maps/search/?api=1&query=20+V%C6%B0%E1%BB%9Dn+L%C3%A0i+n%E1%BB%91i+d%C3%A0i%2C+An+Ph%C3%BA+%C4%90%C3%B4ng%2C+Qu%E1%BA%ADn+12%2C+TP.HCM',
-        mapEmbedLat: 10.86519,
-        mapEmbedLng: 106.69073
+          'https://www.google.com/maps/search/?api=1&query=20TH08%20coffee&query_place_id=ChIJPT19ZAApdTER8GHzc95B1RA',
+        directions:
+          'https://www.google.com/maps/dir/?api=1&destination=20TH08%20coffee&destination_place_id=ChIJPT19ZAApdTER8GHzc95B1RA',
+        review: 'https://search.google.com/local/writereview?placeid=ChIJPT19ZAApdTER8GHzc95B1RA',
+        mapLat: 10.8625487,
+        mapLng: 106.6912647
       },
       acoustic: {
         badge: 'Đêm Nhạc Acoustic Dưới Tán Cây',

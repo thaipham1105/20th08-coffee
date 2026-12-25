@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>20th08 Coffee — Tiệm Cà Phê Sân Vườn & Thực Đơn QR Online</title>
+  <title>20th08 Coffee — Cà Phê Sân Vườn & Acoustic An Phú Đông, Quận 12</title>
   <meta
     name="description"
-    content="20th08 Coffee — Tiệm cà phê sân vườn cây xanh & đêm nhạc Acoustic tại 20 Vườn Lài nối dài, An Phú Đông, Quận 12. Xem thực đơn QR online giá từ 15k – 40k."
+    content="20th08 Coffee — Tiệm cà phê sân vườn cây xanh & đêm nhạc Acoustic tại 20 Vườn Lài nối dài, An Phú Đông, Quận 12. Mở cửa 06:30 – 22:30, thực đơn 15k – 40k. Giữ bàn: 0967 333 239."
   />
   <meta name="theme-color" content="#F6F1E7" />
   <meta property="og:title" content="20th08 Coffee — Tiệm Cà Phê Sân Vườn & Acoustic" />
@@ -15,9 +15,69 @@
     content="Góc sân vườn dưới tán cây cổ thụ, đêm nhạc Acoustic ấm áp & thực đơn 15k – 40k tại 20 Vườn Lài nối dài, An Phú Đông, Q.12."
   />
   <meta property="og:url" content="https://20th08.vn/" />
-  <meta property="og:image" content="https://20th08.vn/assets/images/logo.png" />
+  <meta property="og:image" content="https://20th08.vn/assets/images/anh-chia-se.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sân vườn dưới tán cây và đèn lồng buổi tối tại 20th08 Coffee" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="20th08 Coffee" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:type" content="website" />
   <link rel="canonical" href="https://20th08.vn/" />
+
+  <!-- Thông tin quán cho Google Tìm kiếm -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "@id": "https://20th08.vn/#quan",
+    "name": "20th08 Coffee",
+    "alternateName": [
+      "20TH08 coffee",
+      "20 Tháng 08 Coffee"
+    ],
+    "url": "https://20th08.vn/",
+    "telephone": "+84967333239",
+    "image": [
+      "https://20th08.vn/assets/images/anh-chia-se.jpg",
+      "https://20th08.vn/assets/images/gallery/san-vuon-tan-cay.jpg"
+    ],
+    "logo": "https://20th08.vn/assets/images/logo.png",
+    "priceRange": "15.000đ – 40.000đ",
+    "currenciesAccepted": "VND",
+    "hasMenu": "https://20th08.vn/#thuc-don",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "20 Vườn Lài nối dài, Phường An Phú Đông, Quận 12",
+      "addressLocality": "Hồ Chí Minh",
+      "addressCountry": "VN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 10.8625487,
+      "longitude": 106.6912647
+    },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=20TH08%20coffee&query_place_id=ChIJPT19ZAApdTER8GHzc95B1RA",
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "06:30",
+      "closes": "22:30"
+    },
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61597451717215",
+      "https://www.tiktok.com/@20th08cafe"
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" href="./assets/images/logo.png" />
 
   <!-- Google Fonts hỗ trợ đầy đủ dấu Tiếng Việt -->
@@ -146,7 +206,8 @@
               </svg>
             </a>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=20+V%C6%B0%E1%BB%9Dn+L%C3%A0i+n%E1%BB%91i+d%C3%A0i%2C+An+Ph%C3%BA+%C4%90%C3%B4ng%2C+Qu%E1%BA%ADn+12%2C+TP.HCM"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=20TH08%20coffee&amp;destination_place_id=ChIJPT19ZAApdTER8GHzc95B1RA"
+              data-link="directions"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--outline"
@@ -158,6 +219,11 @@
               <span>Chỉ đường Google Maps</span>
             </a>
           </div>
+          <p class="hero__contact">
+            Giữ bàn: <a href="tel:0967333239" data-link="phone">Gọi <span data-phone-text>0967 333 239</span></a>
+            <span aria-hidden="true">·</span>
+            <a href="https://zalo.me/0967333239" data-link="zalo" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
+          </p>
         </div>
 
         <div class="hero__visual">
@@ -238,15 +304,10 @@
             </svg>
           </div>
           <div class="utility-card__body">
-            <span class="utility-card__label">Giữ bàn &amp; Lịch nhạc Acoustic</span>
-            <strong class="utility-card__value">20 Tháng 08 Coffee</strong>
+            <span class="utility-card__label">Gọi giữ bàn</span>
+            <a class="utility-card__value" href="tel:0967333239" data-link="phone"><span data-phone-text>0967 333 239</span></a>
           </div>
-          <a
-            href="https://m.me/61597451717215"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="utility-card__btn"
-          >Nhắn tin</a>
+          <a href="https://zalo.me/0967333239" data-link="zalo" target="_blank" rel="noopener noreferrer" class="utility-card__btn">Zalo</a>
         </div>
       </div>
     </section>
@@ -259,7 +320,7 @@
             <span class="section-eyebrow">Thực đơn tại bàn &amp; mang về</span>
             <h2 class="section-title">Menu 20<sup>th</sup>08 Coffee</h2>
             <p class="section-desc">
-              Chọn món vào khay tạm tính để đưa nhân viên xem nhanh tại bàn/quầy, hoặc gửi đơn đặt trước qua Messenger.
+              Chọn món vào khay tạm tính để đưa nhân viên xem nhanh tại bàn/quầy, hoặc gửi đơn đặt trước qua Zalo, Messenger.
               Hình món dùng để minh họa.
             </p>
           </div>
@@ -410,7 +471,7 @@
               <strong>📍 Địa chỉ</strong>
               <p>20 Vườn Lài nối dài, Phường An Phú Đông, Quận 12, TP.HCM</p>
               <small class="info-note">
-                Mẹo tìm đường: Bấm nút "Mở Google Maps" bên dưới để định vị đúng <em>Vườn Lài nối dài (An Phú Đông, Q.12)</em>, tránh nhầm với đường Vườn Lài ở quận Tân Phú.
+                Mẹo tìm đường: tìm đúng tên <em>20TH08 coffee</em> trên Google Maps hoặc bấm nút Chỉ đường bên dưới. Đừng tìm theo số nhà, bản đồ sẽ dẫn tới một điểm khác cách quán khoảng 750 m.
               </small>
             </div>
             <div class="info-item">
@@ -424,6 +485,8 @@
             <div class="info-item">
               <strong>💬 Kênh kết nối</strong>
               <div class="social-pills">
+                <a href="tel:0967333239" data-link="phone">Gọi: <span data-phone-text>0967 333 239</span></a>
+                <a href="https://zalo.me/0967333239" data-link="zalo" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a>
                 <a href="https://www.facebook.com/profile.php?id=61597451717215" target="_blank" rel="noopener noreferrer">
                   Facebook: 20 Tháng 08 Coffee
                 </a>
@@ -439,27 +502,32 @@
 
           <div class="location-actions">
             <a
-              href="https://www.google.com/maps/search/?api=1&query=20+V%C6%B0%E1%BB%9Dn+L%C3%A0i+n%E1%BB%91i+d%C3%A0i%2C+An+Ph%C3%BA+%C4%90%C3%B4ng%2C+Qu%E1%BA%ADn+12%2C+TP.HCM"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=20TH08%20coffee&amp;destination_place_id=ChIJPT19ZAApdTER8GHzc95B1RA"
+              data-link="directions"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--primary"
             >
-              Mở Google Maps dẫn đường
+              Chỉ đường đến quán
+            </a>
+            <a href="https://search.google.com/local/writereview?placeid=ChIJPT19ZAApdTER8GHzc95B1RA" data-link="review" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+              Đánh giá quán trên Google
             </a>
           </div>
         </div>
 
         <div class="location-map-card">
           <iframe
-            title="Bản đồ khu vực 20 Vườn Lài nối dài, An Phú Đông, Quận 12"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=106.6835%2C10.8605%2C106.6980%2C10.8700&amp;layer=mapnik&amp;marker=10.86519%2C106.69073"
+            title="Vị trí 20TH08 coffee trên Google Maps"
+            src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m4!3m2!1m1!4s1212948098330092016!6i17!3m1!1svi!5m1!1svi"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
           ></iframe>
           <div class="location-map-card__footer">
             <span>📌 20 Vườn Lài nối dài, An Phú Đông, Quận 12</span>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=10.86519,106.69073"
+              href="https://www.google.com/maps/search/?api=1&amp;query=20TH08%20coffee&amp;query_place_id=ChIJPT19ZAApdTER8GHzc95B1RA"
+              data-link="maps"
               target="_blank"
               rel="noopener noreferrer"
             >Xem trên Google Maps &rarr;</a>
@@ -593,6 +661,8 @@
         <a href="#thuc-don">Thực đơn</a>
         <a href="#khong-gian">Không gian</a>
         <a href="#qr-studio">In mã QR Bàn</a>
+        <a href="tel:0967333239" data-link="phone">Gọi quán</a>
+        <a href="https://zalo.me/0967333239" data-link="zalo" target="_blank" rel="noopener noreferrer">Zalo</a>
         <a href="https://www.facebook.com/profile.php?id=61597451717215" target="_blank" rel="noopener noreferrer">Fanpage</a>
         <a href="https://www.tiktok.com/@20th08cafe" target="_blank" rel="noopener noreferrer">TikTok</a>
       </div>
@@ -720,9 +790,14 @@
             Mã QR Chuyển khoản
           </button>
         </div>
-        <button type="button" class="btn btn--outline btn--compact" id="sendMessengerOrderBtn">
-          Chép đơn &amp; Gửi Messenger cho quán
-        </button>
+        <div class="drawer-send-grid">
+          <button type="button" class="btn btn--outline btn--compact" id="sendZaloOrderBtn">
+            Chép đơn, gửi Zalo
+          </button>
+          <button type="button" class="btn btn--outline btn--compact" id="sendMessengerOrderBtn">
+            Chép đơn, gửi Messenger
+          </button>
+        </div>
         <button type="button" class="btn-clear-order" id="clearOrderBtn">Xóa tất cả món trong khay</button>
       </div>
     </div>
@@ -754,6 +829,10 @@
           </button>
         </div>
       </div>
+      <p class="review-invite">
+        Ghé quán thấy sao, anh chị kể giúp tiệm nhé:
+        <a href="https://search.google.com/local/writereview?placeid=ChIJPT19ZAApdTER8GHzc95B1RA" data-link="review" target="_blank" rel="noopener noreferrer">Đánh giá trên Google</a>
+      </p>
     </div>
   </div>
 
@@ -806,6 +885,10 @@
         >
           Tải ảnh QR về điện thoại
         </a>
+        <p class="review-invite">
+          Ghé quán thấy sao, anh chị kể giúp tiệm nhé:
+          <a href="https://search.google.com/local/writereview?placeid=ChIJPT19ZAApdTER8GHzc95B1RA" data-link="review" target="_blank" rel="noopener noreferrer">Đánh giá trên Google</a>
+        </p>
       </div>
     </div>
   </div>

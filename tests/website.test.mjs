@@ -265,3 +265,42 @@ test('Bộ sinh mã QR ISO/IEC 18004 tạo đúng cấu trúc Finder, Dark Modul
   assert.ok(svg.startsWith('<svg') && svg.endsWith('</svg>'));
   assert.ok(svg.includes('<rect'));
 });
+
+test('Liên hệ, chỉ đường và dữ liệu cho Google khớp với menu-data.js', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const { phone, zalo, links, openHour, closeHour } = cafeData.brand;
+  assert.match(phone, /^0\d{9}$/);
+  assert.equal(cafeApp.formatPhone(phone), '0967 333 239');
+
+  const expected = {
+    phone: `tel:${phone}`,
+    zalo: `https://zalo.me/${zalo}`,
+    maps: links.googleMaps,
+    directions: links.directions,
+    review: links.review
+  };
+  const tags = html.match(/<a\s[^>]*data-link="[^"]+"[^>]*>/g) || [];
+  const seen = new Set();
+  for (const tag of tags) {
+    const kind = tag.match(/data-link="([^"]+)"/)[1];
+    const href = tag.match(/href="([^"]+)"/)[1].replaceAll('&amp;', '&');
+    assert.equal(href, expected[kind], `Link ${kind} trong index.html lệch menu-data.js`);
+    seen.add(kind);
+  }
+  assert.deepEqual([...seen].sort(), Object.keys(expected).sort());
+  for (const url of [links.googleMaps, links.directions, links.review]) {
+    assert.ok(url.endsWith(links.googlePlaceId), 'Link Google phải trỏ theo mã địa điểm của quán');
+  }
+
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const toHour = (t) => Number(t.slice(0, 2)) + Number(t.slice(3)) / 60;
+  assert.equal(ld.telephone, '+84' + phone.slice(1));
+  assert.equal(ld.geo.latitude, links.mapLat);
+  assert.equal(ld.geo.longitude, links.mapLng);
+  assert.equal(toHour(ld.openingHoursSpecification.opens), openHour);
+  assert.equal(toHour(ld.openingHoursSpecification.closes), closeHour);
+
+  for (const rel of ['robots.txt', 'sitemap.xml', 'assets/images/anh-chia-se.jpg']) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `Thiếu tệp: ${rel}`);
+  }
+});

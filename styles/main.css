@@ -573,7 +573,7 @@ body.qr-compact-mode .menu-section {
 
 .utility-strip__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -639,6 +639,50 @@ body.qr-compact-mode .menu-section {
 .utility-card__btn:hover {
   background: var(--leaf-deep);
   color: #fff;
+}
+
+a.utility-card__value {
+  font-weight: 700;
+}
+
+/* ---------- LIÊN HỆ & MỜI ĐÁNH GIÁ ---------- */
+.hero__contact {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--espresso-mid);
+}
+
+.hero__contact a,
+.review-invite a {
+  display: inline-block;
+  padding: 6px 2px;
+  font-weight: 700;
+  color: var(--leaf-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.drawer-send-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.drawer-send-grid .btn {
+  padding-inline: 8px;
+}
+
+.review-invite {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--espresso-mid);
 }
 
 /* ---------- SECTION HEADER CHUNG ---------- */
@@ -1610,6 +1654,11 @@ body.qr-compact-mode .menu-section {
   box-shadow: var(--shadow-soft);
 }
 
+/* Cho phép cột co lại, tránh đẩy cả trang rộng hơn màn hình điện thoại */
+.qr-studio-box > * {
+  min-width: 0;
+}
+
 .form-grid {
   display: flex;
   flex-direction: column;
@@ -2579,7 +2628,7 @@ body.qr-compact-mode .menu-section {
 /* ---------- RESPONSIVE MOBILE & TABLET ---------- */
 @media (max-width: 1040px) {
   .utility-strip__grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2651,11 +2700,15 @@ body.qr-compact-mode .menu-section {
     font-size: 12.5px;
   }
   .utility-strip__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qr-standee-card--dual .qr-standee-card__dual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .qr-standee-card--dual .qr-standee-card__code {
-    width: 132px;
-    height: 132px;
+    width: min(132px, 100%);
+    height: auto;
+    aspect-ratio: 1;
   }
   .hero {
     padding: 24px 0 20px;

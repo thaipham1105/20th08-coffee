@@ -18,3 +18,7 @@
 
 ## 2. Cách chỉnh sửa Menu / Giá / Thông tin quán
 Mở tệp [`scripts/menu-data.js`](./scripts/menu-data.js), chỉnh giá hoặc thêm món mới rồi commit & `git push origin main` — GitHub Pages sẽ tự động cập nhật website sau khoảng 20–30 giây.
+
+**Đổi số điện thoại, Zalo, chỉ đường:** sửa `phone`, `zalo`, `links` trong `menu-data.js`, mọi nút trên web tự đổi theo. Sau đó sửa cùng số trong `index.html` (phần mô tả và khối `application/ld+json` dành cho Google) rồi chạy `npm test`, test sẽ báo nếu còn chỗ lệch.
+
+**Chỉ đường** dùng mã địa điểm của ghim `20TH08 coffee` trên Google Maps. Không đổi về tìm theo số nhà, vì Google sẽ dẫn tới một điểm khác cách quán khoảng 750 m.

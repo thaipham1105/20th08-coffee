@@ -168,6 +168,10 @@
     return parts.join(' · ');
   }
 
+  function formatPhone(phone) {
+    return String(phone || '').replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
+  }
+
   function buildOrderSummaryText(cart, tableName, generalNote) {
     const totals = calculateCartTotals(cart);
     const headerPos = tableName && tableName.trim() ? tableName.trim() : 'Khách tại quán';
@@ -293,6 +297,26 @@
         showToast('Mật khẩu Wi-Fi: ' + DATA.brand.wifi.pass);
       }
       document.body.removeChild(ta);
+    }
+
+    // Gắn SĐT, Zalo, chỉ đường, đánh giá từ menu-data.js vào mọi nút có data-link
+    function applyContactLinks() {
+      const brand = DATA.brand;
+      const urls = {
+        phone: brand.phone ? 'tel:' + brand.phone : '',
+        zalo: brand.zalo ? 'https://zalo.me/' + brand.zalo : '',
+        maps: brand.links.googleMaps,
+        directions: brand.links.directions,
+        review: brand.links.review
+      };
+      document.querySelectorAll('[data-link]').forEach(function (el) {
+        const url = urls[el.getAttribute('data-link')];
+        if (url) el.setAttribute('href', url);
+        else el.hidden = true;
+      });
+      document.querySelectorAll('[data-phone-text]').forEach(function (el) {
+        el.textContent = formatPhone(brand.phone);
+      });
     }
 
     // Trạng thái giờ mở cửa theo giờ thực tế
@@ -1801,7 +1825,7 @@
         copyText(txt, 'Đã sao chép nội dung đơn gọi món!');
       });
 
-      document.getElementById('sendMessengerOrderBtn').addEventListener('click', function () {
+      function copyOrderAndOpen(url, channelName) {
         if (state.cart.length === 0) {
           showToast('Hãy chọn món vào khay trước khi gửi nhé!');
           return;
@@ -1811,11 +1835,22 @@
         const noteVal = document.getElementById('orderGeneralNote').value.trim();
         state.generalNote = noteVal;
         const txt = buildOrderSummaryText(state.cart, state.tableName, state.generalNote);
-        copyText(txt, 'Đã chép đơn! Đang mở Messenger quán — anh chị dán gửi nhé');
+        copyText(txt, 'Đã chép đơn! Đang mở ' + channelName + ' quán — anh chị dán gửi nhé');
         setTimeout(function () {
-          root.open(DATA.brand.links.messenger, '_blank', 'noopener');
+          root.open(url, '_blank', 'noopener');
         }, 450);
+      }
+      document.getElementById('sendMessengerOrderBtn').addEventListener('click', function () {
+        copyOrderAndOpen(DATA.brand.links.messenger, 'Messenger');
       });
+      const zaloOrderBtn = document.getElementById('sendZaloOrderBtn');
+      if (DATA.brand.zalo) {
+        zaloOrderBtn.addEventListener('click', function () {
+          copyOrderAndOpen('https://zalo.me/' + DATA.brand.zalo, 'Zalo');
+        });
+      } else {
+        zaloOrderBtn.hidden = true;
+      }
 
       // Mở mã QR Thanh toán (MoMo & 50+ Ngân hàng)
       [
@@ -1936,6 +1971,7 @@
       });
     }
 
+    applyContactLinks();
     updateOpenStatus();
     applyUrlParams();
     initQuickGuide();
@@ -1966,6 +2002,7 @@
     makeCartKey,
     calculateCartTotals,
     buildQrMenuUrl,
-    buildOrderSummaryText
+    buildOrderSummaryText,
+    formatPhone
   };
 });

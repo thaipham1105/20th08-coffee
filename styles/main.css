@@ -903,10 +903,20 @@ body.qr-compact-mode .menu-section {
 }
 
 .menu-card__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: clamp(78px, 20vw, 112px) minmax(0, 1fr);
+  align-content: start;
+  column-gap: 14px;
+  row-gap: 4px;
+}
+
+.menu-card__photo {
+  grid-row: span 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .menu-card__name-row {

@@ -437,6 +437,8 @@
                 escapeHtml(item.id) +
                 '">' +
                 '<div class="menu-card__top">' +
+                '<img class="menu-card__photo" src="./assets/images/menu/' + encodeURIComponent(item.id) +
+                '.webp" alt="" width="112" height="112" loading="lazy" decoding="async">' +
                 '<div>' +
                 '<div class="menu-card__name-row">' +
                 '<h4 class="menu-card__name">' +

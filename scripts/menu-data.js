@@ -90,6 +90,18 @@
       toppings: []
     },
 
+    // Màn "ly bay" đầu trang chủ (không hiện khi khách quét QR tại bàn).
+    // Tắt: đổi bat thành false. Tên, mô tả, giá lấy tự động từ danh sách món bên dưới.
+    lyBay: {
+      bat: true,
+      mon: [
+        { id: 'cf-muoi', anh: 'ly-ca-phe-muoi', hat: 'hat-ca-phe', nen: 'ca-phe' },
+        { id: 'matcha-latte', anh: 'ly-matcha-latte', hat: 'la-tra', nen: 'matcha' },
+        { id: 'tra-qua-mong', anh: 'ly-tra-qua-mong', hat: 'mam-xoi', nen: 'qua-mong' },
+        { id: 'tra-dao-mat-ong', anh: 'ly-tra-dao-mat-ong', hat: 'mieng-dao', nen: 'dao' }
+      ]
+    },
+
     // Bộ lọc theo Gu & Tâm trạng (lấy cảm hứng từ Airbnb Discovery)
     moodFilters: [
       {

@@ -12,6 +12,7 @@
   - Tùy chỉnh từng món: chọn **Uống Đá / Uống Nóng**, mức độ ngọt, lượng đá và ghi chú pha chế.
 - **Khay món tạm tính, Phiếu chữ to & Mã QR Thanh toán (MoMo & 50+ Ngân hàng):**
   - Khách chọn món cho cả nhóm, xem tổng tiền minh bạch rồi mở **Màn hình chữ to rõ** đưa nhân viên hoặc bấm **Mã QR Chuyển khoản** (`20TH08 COFFEE · MoMo QR Thế hệ 2.0 & VietQR 50+ Ngân hàng`) ngay trên điện thoại.
+- **Màn ly bay đầu trang chủ:** đổi món hoặc tắt ở mục `lyBay` trong `menu-data.js` (`bat: false` là tắt). Thêm món mới cần một ảnh ly nền trong suốt cao 900 px trong `assets/images/ly-bay/`. Khách quét QR tại bàn không thấy màn này.
 - **Trình tạo & In Thẻ QR Đặt Bàn (2 mẫu in sẵn trong `in-the-qr/`):**
   - **Thẻ Đôi 2-trong-1 (Khuyên dùng):** Gồm cả `1. Quét xem Menu & Chọn món` (theo từng số bàn) + `2. Quét Thanh toán MoMo & 50+ Ngân hàng` + mật khẩu Wi-Fi `2008 / 20082008`.
   - **Thẻ Đơn Đứng:** Gọn nhẹ 1 mã Menu QR + mật khẩu Wi-Fi.

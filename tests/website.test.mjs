@@ -56,6 +56,9 @@ test('Toàn bộ tài nguyên ảnh Logo, Menu gốc, QR Thanh toán và Gallery
     'scripts/qr-gen.js',
     'scripts/app.js',
     'scripts/dau-trang.js',
+    'scripts/ly-bay.js',
+    'styles/ly-bay.css',
+    ...cafeData.lyBay.mon.flatMap((m) => [m.anh, m.hat].map((f) => `assets/images/ly-bay/${f}.webp`)),
     'assets/images/logo.png',
     'assets/images/menu-goc.png',
     'assets/images/qr-thanh-toan.png',
@@ -304,4 +307,15 @@ test('Liên hệ, chỉ đường và dữ liệu cho Google khớp với menu-d
   for (const rel of ['robots.txt', 'sitemap.xml', 'assets/images/anh-chia-se.jpg']) {
     assert.ok(fs.existsSync(path.join(ROOT, rel)), `Thiếu tệp: ${rel}`);
   }
+});
+
+test('Màn ly bay dùng món có thật và nội dung tĩnh khớp menu', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  for (const m of cafeData.lyBay.mon) {
+    assert.ok(cafeData.items.some((i) => i.id === m.id), `Không có món ${m.id}`);
+  }
+  const first = cafeData.items.find((i) => i.id === cafeData.lyBay.mon[0].id);
+  assert.ok(html.includes(`id="lyBayTen">${first.name}<`));
+  assert.ok(html.includes(`id="lyBayGia">${cafeApp.formatVND(first.price)}<`));
+  assert.ok(html.includes(`id="lyBayMoTa">${first.desc}<`));
 });

@@ -1,0 +1,355 @@
+/* MÀN LY BAY: món nên thử ở đầu trang chủ */
+.ly-bay {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fbf3e6;
+  background: #2b190f;
+  touch-action: pan-y;
+}
+
+body.qr-compact-mode .ly-bay {
+  display: none;
+}
+
+.ly-bay__nen i {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.ly-bay__nen i[data-nen='ca-phe'] {
+  background: radial-gradient(ellipse 60% 75% at 50% 55%, #7a4a2a 0%, #43271a 48%, #24140c 100%);
+}
+.ly-bay__nen i[data-nen='matcha'] {
+  background: radial-gradient(ellipse 60% 75% at 50% 55%, #6f8a45 0%, #3c5230 48%, #1d2b1a 100%);
+}
+.ly-bay__nen i[data-nen='qua-mong'] {
+  background: radial-gradient(ellipse 60% 75% at 50% 55%, #a83a4c 0%, #651b2c 48%, #320b16 100%);
+}
+.ly-bay__nen i[data-nen='dao'] {
+  background: radial-gradient(ellipse 60% 75% at 50% 55%, #cf7f35 0%, #8a4a1b 48%, #4a240c 100%);
+}
+.ly-bay[data-nen='ca-phe'] i[data-nen='ca-phe'],
+.ly-bay[data-nen='matcha'] i[data-nen='matcha'],
+.ly-bay[data-nen='qua-mong'] i[data-nen='qua-mong'],
+.ly-bay[data-nen='dao'] i[data-nen='dao'] {
+  opacity: 1;
+}
+
+.ly-bay__chu-lon {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.ly-bay__chu-lon > div {
+  display: flex;
+  flex-shrink: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(120px, 19vw, 290px);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: rgba(255, 244, 226, 0.09);
+  animation: ly-bay-chay 46s linear infinite;
+}
+.ly-bay__chu-lon span {
+  padding-right: 0.32em;
+}
+@keyframes ly-bay-chay {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ly-bay__hat {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.ly-bay__hat span {
+  position: absolute;
+  translate: calc(var(--mx, 0) * var(--sau) * -46px) calc(var(--my, 0) * var(--sau) * -30px);
+  transition: translate 0.5s ease-out;
+}
+.ly-bay__hat img {
+  width: 100%;
+  animation: ly-bay-troi var(--tg) ease-in-out infinite alternate;
+}
+@keyframes ly-bay-troi {
+  from {
+    transform: translateY(-9px) rotate(var(--goc));
+  }
+  to {
+    transform: translateY(11px) rotate(calc(var(--goc) + 18deg));
+  }
+}
+
+.ly-bay__khung {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 34%) 1fr;
+  grid-template-areas:
+    'loi san chon'
+    'mua san chon';
+  column-gap: 32px;
+  min-height: min(calc(100svh - 71px), 720px);
+  padding-block: 36px;
+}
+.ly-bay__loi {
+  grid-area: loi;
+  align-self: end;
+}
+.ly-bay__ten {
+  display: flex;
+  align-items: flex-end;
+  /* Giữ chỗ hai dòng để nút bên dưới không nhảy khi đổi món */
+  min-height: 2.34em;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 5.2vw, 76px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.ly-bay__ten span {
+  display: block;
+  padding-bottom: 0.1em;
+}
+.ly-bay__mo-ta {
+  max-width: 34ch;
+  min-height: 3.2em;
+  margin: 12px 0 0;
+  font-size: 16.5px;
+  color: rgba(251, 243, 230, 0.86);
+}
+
+.ly-bay__san {
+  grid-area: san;
+  position: relative;
+  align-self: center;
+  height: min(66svh, 560px);
+  rotate: calc(var(--mx, 0) * 2.4deg);
+  translate: calc(var(--mx, 0) * 16px) 0;
+  transition:
+    rotate 0.6s ease-out,
+    translate 0.6s ease-out;
+}
+.ly-bay__ly {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.42));
+}
+
+.ly-bay__mua {
+  grid-area: mua;
+  align-self: start;
+  margin-top: 22px;
+}
+.ly-bay__gia {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 26px;
+}
+.ly-bay__nut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ly-bay__them {
+  background: #fbf3e6;
+  color: #2b190f;
+}
+.ly-bay__them:hover {
+  background: #fff;
+}
+.ly-bay__chinh {
+  background: transparent;
+  border-color: rgba(251, 243, 230, 0.5);
+  color: #fbf3e6;
+}
+.ly-bay__chinh:hover {
+  background: rgba(251, 243, 230, 0.14);
+}
+
+.ly-bay__chon {
+  grid-area: chon;
+  align-self: center;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ly-bay__ds {
+  display: grid;
+  grid-template-columns: repeat(2, 104px);
+  gap: 12px;
+}
+.ly-bay__ds button {
+  position: relative;
+  height: 128px;
+  padding: 10px 6px;
+  overflow: hidden;
+  background: rgba(255, 246, 232, 0.08);
+  border: 1px solid rgba(255, 246, 232, 0.2);
+  border-radius: 18px;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+.ly-bay__ds button:hover {
+  background: rgba(255, 246, 232, 0.17);
+}
+.ly-bay__ds button[aria-pressed='true'] {
+  background: rgba(255, 246, 232, 0.2);
+  border-color: #fbf3e6;
+}
+.ly-bay__ds img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+.ly-bay__ds button:hover img {
+  transform: scale(1.07) rotate(-3deg);
+}
+.ly-bay__ds i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #fbf3e6;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.ly-bay__dung {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(255, 246, 232, 0.35);
+  border-radius: 50%;
+  color: inherit;
+}
+.ly-bay__dung[hidden] {
+  display: none;
+}
+.ly-bay__dung svg {
+  width: 17px;
+}
+.ly-bay__dung .i-chay,
+.ly-bay__dung.is-dung .i-dung {
+  display: none;
+}
+.ly-bay__dung.is-dung .i-chay {
+  display: inline;
+}
+.ly-bay button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.ly-bay__ghi-chu {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  margin: 0;
+  font-size: 11.5px;
+  color: rgba(251, 243, 230, 0.7);
+}
+
+.ly-bay.is-nghi .ly-bay__chu-lon > div,
+.ly-bay.is-nghi .ly-bay__hat img {
+  animation-play-state: paused;
+}
+
+.ly-bay-ban-sao {
+  position: fixed;
+  z-index: 90;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+@media (max-width: 960px) {
+  .ly-bay__khung {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'loi' 'san' 'mua' 'chon';
+    justify-items: center;
+    min-height: 0;
+    padding-block: 22px 32px;
+    text-align: center;
+  }
+  .ly-bay__ten {
+    justify-content: center;
+    min-height: 0;
+    font-size: clamp(34px, 10.4vw, 60px);
+    white-space: nowrap;
+  }
+  .ly-bay__mo-ta {
+    margin: 4px auto 0;
+    font-size: 15px;
+  }
+  .ly-bay__san {
+    width: 100%;
+    height: clamp(220px, 40svh, 440px);
+    margin-top: 16px;
+  }
+  .ly-bay__mua {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 16px;
+  }
+  .ly-bay__gia {
+    margin: 0;
+    font-size: 22px;
+  }
+  .ly-bay__nut {
+    flex-wrap: nowrap;
+  }
+  .ly-bay__nut .btn {
+    padding: 12px 15px;
+    white-space: nowrap;
+  }
+  .ly-bay__chon {
+    justify-self: center;
+    margin-top: 16px;
+  }
+  .ly-bay__ds {
+    grid-template-columns: repeat(4, 58px);
+    gap: 9px;
+  }
+  .ly-bay__ds button {
+    height: 68px;
+    padding: 6px 4px;
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .ly-bay__gia {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ly-bay__chu-lon > div,
+  .ly-bay__hat img {
+    animation: none;
+  }
+}

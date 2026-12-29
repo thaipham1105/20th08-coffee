@@ -88,9 +88,19 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/ly-bay.css" />
   <script defer src="./scripts/dau-trang.js"></script>
+  <script defer src="./scripts/ly-bay.js"></script>
 </head>
 <body>
+  <!-- Khách quét QR tại bàn: ẩn phần giới thiệu ngay từ đầu để không nháy và không tải thừa ảnh -->
+  <script>
+    (function (q) {
+      var mode = q.get('mode') || (q.get('m') === '1' ? 'menu' : '');
+      var ban = (q.get('table') || q.get('t') || '').trim();
+      if (mode !== 'full' && (ban || mode === 'menu')) document.body.classList.add('qr-compact-mode');
+    })(new URLSearchParams(location.search));
+  </script>
   <!-- Họa tiết lá bóng nắng chìm tinh tế -->
   <div class="ambient-leaf ambient-leaf--tl" aria-hidden="true"></div>
   <div class="ambient-leaf ambient-leaf--br" aria-hidden="true"></div>
@@ -176,6 +186,36 @@
   </header>
 
   <main class="no-print">
+    <!-- MÀN LY BAY: món nên thử, đổi món kèm đổi màu nền. Nội dung các món do scripts/ly-bay.js thay -->
+    <section class="ly-bay" id="lyBay" data-nen="ca-phe" aria-roledescription="băng món" aria-label="Món nên thử">
+      <div class="ly-bay__nen" aria-hidden="true"><i data-nen="ca-phe"></i><i data-nen="matcha"></i><i data-nen="qua-mong"></i><i data-nen="dao"></i></div>
+      <div class="ly-bay__chu-lon" aria-hidden="true"><div id="lyBayChuLon"></div></div>
+      <div class="ly-bay__hat" id="lyBayHat" aria-hidden="true"></div>
+      <div class="container ly-bay__khung">
+        <div class="ly-bay__loi" id="lyBayLoi">
+          <h2 class="ly-bay__ten"><span id="lyBayTen">Cà phê muối</span></h2>
+          <p class="ly-bay__mo-ta" id="lyBayMoTa">Lớp kem muối mặn nhẹ sánh mịn tôn trọn vị cà phê đậm đà.</p>
+        </div>
+        <div class="ly-bay__san" id="lyBaySan">
+          <img class="ly-bay__ly" src="./assets/images/ly-bay/ly-ca-phe-muoi.webp" width="471" height="900" loading="lazy" alt="Cà phê muối" />
+        </div>
+        <div class="ly-bay__mua">
+          <strong class="ly-bay__gia" id="lyBayGia">30.000đ</strong>
+          <div class="ly-bay__nut">
+            <button type="button" class="btn ly-bay__them" id="lyBayThem" data-action="quick-add" data-id="cf-muoi">Thêm vào khay</button>
+            <button type="button" class="btn ly-bay__chinh" id="lyBayChinh" data-action="customize" data-id="cf-muoi">Chọn ngọt, đá</button>
+          </div>
+        </div>
+        <div class="ly-bay__chon">
+          <div class="ly-bay__ds" id="lyBayDs" role="group" aria-label="Chọn món"></div>
+          <button type="button" class="ly-bay__dung" id="lyBayDung" aria-label="Dừng tự đổi món" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-dung" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-chay" d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="ly-bay__ghi-chu">Hình minh họa</p>
+    </section>
+
     <!-- HERO SECTION -->
     <section class="hero" id="gioi-thieu">
       <div class="container hero__grid">

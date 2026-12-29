@@ -1710,6 +1710,10 @@
       if (ritualBox) {
         ritualBox.addEventListener('click', handleMenuActionClick);
       }
+      const lyBayBox = document.getElementById('lyBay');
+      if (lyBayBox) {
+        lyBayBox.addEventListener('click', handleMenuActionClick);
+      }
 
       // Sự kiện trong Modal Tùy chỉnh
       const custModal = document.getElementById('customizeModal');

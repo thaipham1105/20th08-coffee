@@ -21,6 +21,13 @@
   - **Thẻ Đôi 2-trong-1 (Khuyên dùng):** Gồm cả `1. Quét xem Menu & Chọn món` (theo từng số bàn) + `2. Quét Thanh toán MoMo & 50+ Ngân hàng` + mật khẩu Wi-Fi `2008 / 20082008`.
   - **Thẻ Đơn Đứng:** Gọn nhẹ 1 mã Menu QR + mật khẩu Wi-Fi.
 
+## Mini app gọi món tại bàn (`ban/`)
+Trang riêng cho khách đang ngồi ở bàn, tách khỏi web giới thiệu: quét `/b/07` là vào thẳng `/ban/?b=07`.
+- Dùng chung món, giá, Wi-Fi, giờ mở cửa trong `scripts/menu-data.js` và khung chuyển khoản `scripts/thanh-toan.js`. Sửa giá một chỗ, cả hai trang đổi theo.
+- Chưa bật đặt món: khách chọn món, đưa phiếu chữ to cho nhân viên, món đã gọi được cộng dồn để trả một lần. Gửi đơn thẳng về quầy (`datMon` trong `menu-data.js`) đang tắt.
+- Khay lưu trên máy khách 3 giờ, món đã gọi 6 giờ. Số tiền này chỉ để tham khảo, thu theo bill ở quầy.
+- Quay về web cũ: đổi `chung` trong `b/dich-den.js` thành `'/?t=Bàn {so}'`.
+
 ## 2. Cách chỉnh sửa Menu / Giá / Thông tin quán
 Mở tệp [`scripts/menu-data.js`](./scripts/menu-data.js), chỉnh giá hoặc thêm món mới rồi commit & `git push origin main` — GitHub Pages sẽ tự động cập nhật website sau khoảng 20–30 giây.
 

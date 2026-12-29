@@ -75,6 +75,14 @@
       }
     },
 
+    // Đặt món gửi về quầy. Để trống api thì tắt, web quay về cách đưa màn hình cho nhân viên.
+    datMon: {
+      api: '',
+      // Thông tin bắt buộc công khai trên trang Điều kiện đặt món (Luật Thương mại điện tử, Điều 11)
+      chuQuan: '',
+      maSoThue: ''
+    },
+
     customizeOptions: {
       temperatures: [
         { id: 'da', label: 'Uống đá' },

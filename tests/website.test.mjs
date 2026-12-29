@@ -354,7 +354,10 @@ test('Link cố định của 99 bàn đều có và đổi đích được ở 
     assert.ok(html.includes(`var SO_BAN = '${so}'`) && html.includes(`url=/?t=B%C3%A0n%20${so}"`), `Trang bàn ${so} sai số`);
     const dich = new URL(dichCuaBan(so), 'https://20th08.vn');
     assert.equal(dich.protocol, 'https:');
-    if (dich.origin === 'https://20th08.vn' && !DICH.rieng[so]) assert.equal(dich.searchParams.get('t'), 'Bàn ' + so);
+    if (dich.origin === 'https://20th08.vn' && !DICH.rieng[so]) {
+      assert.equal(dich.pathname, '/ban/');
+      assert.equal(dich.searchParams.get('b'), so);
+    }
   }
   const moi = { chung: 'https://he-thong.vn/o?b={n}&t={so}', rieng: { '07': 'https://he-thong.vn/q/AbC' } };
   assert.equal(dichCuaBan('05', moi), 'https://he-thong.vn/o?b=5&t=05');

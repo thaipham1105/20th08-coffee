@@ -7,8 +7,8 @@
  */
 (function (root) {
   const DICH = {
-    // Áp dụng cho mọi bàn. Ví dụ đổi hệ thống: 'https://he-thong-moi.vn/order?table={n}'
-    chung: '/?t=Bàn {so}',
+    // Áp dụng cho mọi bàn, đang mở mini app gọi món. Quay về web cũ: '/?t=Bàn {so}'. Ví dụ đổi hệ thống: 'https://he-thong-moi.vn/order?table={n}'
+    chung: '/ban/?b={so}',
 
     // Bàn nào có link riêng (hệ thống cấp mỗi bàn một mã) thì ghi ở đây, ví dụ: '07': 'https://he-thong-moi.vn/q/AbC123'
     rieng: {}

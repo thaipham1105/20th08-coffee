@@ -14,7 +14,8 @@
   - Khách chọn món cho cả nhóm, xem tổng tiền minh bạch rồi mở **Màn hình chữ to rõ** đưa nhân viên hoặc bấm **Mã QR Chuyển khoản** (`20TH08 COFFEE · MoMo QR Thế hệ 2.0 & VietQR 50+ Ngân hàng`) ngay trên điện thoại.
 - **Chuyển khoản:** `scripts/thanh-toan.js` gắn số tiền vào mã QR gốc (`payment.emv`) và mở app ngân hàng qua dl.vietqr.io. Đổi tài khoản nhận tiền thì thay `emv`, `maNganHang` và 2 ảnh QR rồi chạy `npm test`.
 - **Màn ly bay đầu trang chủ:** đổi món hoặc tắt ở mục `lyBay` trong `menu-data.js` (`bat: false` là tắt). Thêm món mới cần một ảnh ly nền trong suốt cao 900 px trong `assets/images/ly-bay/`. Khách quét QR tại bàn không thấy màn này.
-- **Trình tạo & In Thẻ QR Đặt Bàn (2 mẫu in sẵn trong `in-the-qr/`):**
+- **Tem QR dán bàn (dùng bộ này):** `in-the-qr/Tem-dan-ban-A4-01-den-24.pdf` để tự in, `in-the-qr/Tem-le-cho-tiem-in-80x110mm.pdf` để gửi tiệm in. Thêm bàn: `node in-the-qr/tao-tem.mjs 30`. Bộ trong `cu-dia-chi-github/` trỏ địa chỉ GitHub cũ, không in thêm.
+- **Trình tạo & In Thẻ QR Đặt Bàn ngay trên web (2 mẫu):**
   - **Thẻ Đôi 2-trong-1 (Khuyên dùng):** Gồm cả `1. Quét xem Menu & Chọn món` (theo từng số bàn) + `2. Quét Thanh toán MoMo & 50+ Ngân hàng` + mật khẩu Wi-Fi `2008 / 20082008`.
   - **Thẻ Đơn Đứng:** Gọn nhẹ 1 mã Menu QR + mật khẩu Wi-Fi.
 

@@ -139,7 +139,8 @@ test('Tính toán tổng khay món và xuất phiếu gọi món chính xác', (
 
 test('Bộ sinh mã QR ISO/IEC 18004 tạo đúng cấu trúc Finder, Dark Module và giải mã chuẩn URL thật', () => {
   const url = cafeApp.buildQrMenuUrl(cafeData.brand.siteUrl, 'Bàn 01');
-  assert.equal(url, 'https://20th08.vn/?t=B%C3%A0n+01');
+  assert.equal(url, 'https://20th08.vn/b/01');
+  assert.equal(cafeApp.buildQrMenuUrl(cafeData.brand.siteUrl, 'Sân vườn'), 'https://20th08.vn/?t=S%C3%A2n+v%C6%B0%E1%BB%9Dn');
 
   const matrix = qrGen.createMatrix(url);
   assert.equal(matrix.size, matrix.version * 4 + 17);
@@ -343,4 +344,21 @@ test('Mã QR có sẵn số tiền giữ nguyên tài khoản nhận của quán
   assert.equal(url.searchParams.get('am'), '35000');
   assert.equal(url.searchParams.get('tn'), 'BAN 01 20TH08');
   assert.equal(tt.linkApp('vcb', false, payment, don), 'https://dl.vietqr.io/pay?app=vcb');
+});
+
+test('Link cố định của 99 bàn đều có và đổi đích được ở một chỗ', () => {
+  const { DICH, dichCuaBan } = require('../b/dich-den.js');
+  for (let i = 1; i <= 99; i++) {
+    const so = String(i).padStart(2, '0');
+    const html = fs.readFileSync(path.join(ROOT, 'b', so + '.html'), 'utf8');
+    assert.ok(html.includes(`var SO_BAN = '${so}'`) && html.includes(`url=/?t=B%C3%A0n%20${so}"`), `Trang bàn ${so} sai số`);
+    const dich = new URL(dichCuaBan(so), 'https://20th08.vn');
+    assert.equal(dich.protocol, 'https:');
+    if (dich.origin === 'https://20th08.vn' && !DICH.rieng[so]) assert.equal(dich.searchParams.get('t'), 'Bàn ' + so);
+  }
+  const moi = { chung: 'https://he-thong.vn/o?b={n}&t={so}', rieng: { '07': 'https://he-thong.vn/q/AbC' } };
+  assert.equal(dichCuaBan('05', moi), 'https://he-thong.vn/o?b=5&t=05');
+  assert.equal(dichCuaBan('07', moi), 'https://he-thong.vn/q/AbC');
+  assert.equal(dichCuaBan('05', { chung: 'javascript:alert(1)' }), '/?t=B%C3%A0n%2005');
+  assert.equal(dichCuaBan('05', { chung: '//trang-la.vn' }), '/?t=B%C3%A0n%2005');
 });

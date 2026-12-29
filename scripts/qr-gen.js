@@ -26,6 +26,9 @@
     [10, 'L', 1, 274, 18, 2, 68, 2, 69, [6, 28, 50]]
   ];
 
+  // Mức chịu hỏng cao nhất (H, khoảng 30%) cho mã in lâu dài trên mica: Version 3, tối đa 24 ký tự
+  const BEN = [3, 'H', 2, 26, 22, 2, 13, 0, 0, [6, 22]];
+
   // chú ý: V4-M theo chuẩn ISO 18004 Table 9 là 2 blocks x (32 data, 18 EC) = 64 data, 36 EC! Đã khai báo chính xác ở trên.
 
   const EXP = new Uint8Array(512);
@@ -274,9 +277,10 @@
     return score;
   }
 
-  function createMatrix(text) {
+  function createMatrix(text, ben) {
     const bytes = utf8Bytes(String(text || ''));
-    const cfg = pickVersion(bytes.length);
+    if (ben && bytes.length > 24) throw new Error('Mã bền chỉ chứa tối đa 24 ký tự');
+    const cfg = ben ? BEN : pickVersion(bytes.length);
     const ver = cfg[0];
     const eccFmt = cfg[2];
     const alignCenters = cfg[9];

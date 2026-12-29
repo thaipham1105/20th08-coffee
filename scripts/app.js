@@ -142,6 +142,11 @@
       u.searchParams.delete('table');
       u.searchParams.delete('t');
       u.hash = '';
+      // Bàn 01 đến 99 trên web chính dùng link cố định /b/NN, đích đến chỉnh ở b/dich-den.js
+      const soBan = /^Bàn (\d{1,2})$/i.exec(cleanTable.normalize('NFC'));
+      if (soBan && Number(soBan[1]) > 0 && u.origin === new URL(defaultUrl).origin) {
+        return u.origin + '/b/' + soBan[1].padStart(2, '0');
+      }
       if (cleanTable) {
         u.searchParams.set('t', cleanTable);
       } else {

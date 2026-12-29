@@ -2527,8 +2527,13 @@ a.utility-card__value {
   }
 }
 
+/* Không cho co lại: khung QR bị ép trên điện thoại sẽ mất nửa mã, quét không được */
+.payment-modal-body > * {
+  flex-shrink: 0;
+}
+
 .payment-qr-frame {
-  width: min(300px, 100%);
+  width: min(250px, 100%);
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--border-strong);
@@ -2536,9 +2541,79 @@ a.utility-card__value {
   background: #fff;
 }
 
-.payment-qr-frame img {
+.payment-qr-frame img,
+.payment-qr-frame svg {
+  display: block;
   width: 100%;
   height: auto;
+}
+
+.payment-qr-frame svg {
+  shape-rendering: crispEdges;
+}
+
+.pay-qr-goc {
+  padding: 6px;
+  background: none;
+  border: 0;
+  font-size: 13px;
+  color: var(--leaf-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pay-app {
+  width: 100%;
+  text-align: left;
+}
+
+.pay-app[hidden] {
+  display: none;
+}
+
+.pay-app__tieu-de {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.pay-app__ds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pay-app__ds a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.pay-app__ds a:active {
+  background: var(--leaf-pale);
+}
+
+.pay-app__ghi-chu {
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--espresso-mid);
+}
+
+.pay-app__khac summary {
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--leaf-deep);
+  cursor: pointer;
 }
 
 .payment-help-note {

@@ -892,8 +892,8 @@
     <div class="modal-sheet modal-sheet--payment">
       <div class="modal-sheet__header">
         <div>
-          <span class="section-eyebrow">MoMo QR Thế hệ 2.0 &amp; VietQR 50+ Ngân hàng</span>
-          <h3 id="paymentQrTitle">Thanh toán · 20TH08 COFFEE</h3>
+          <span class="section-eyebrow">Ngân hàng và MoMo</span>
+          <h3 id="paymentQrTitle">Chuyển khoản cho quán</h3>
         </div>
         <button type="button" class="btn-icon-close" id="closePaymentQrBtn" aria-label="Đóng">&times;</button>
       </div>
@@ -915,27 +915,24 @@
           </div>
         </div>
 
-        <div class="payment-qr-frame">
-          <img
-            src="./assets/images/qr-thanh-toan.png"
-            alt="Mã QR Thanh toán 20TH08 COFFEE — MoMo QR Thế hệ 2.0 nhận tiền từ mọi Ví Điện Tử và 50+ Ngân hàng"
-          />
+        <div class="pay-app" id="payAppBox" hidden>
+          <strong class="pay-app__tieu-de">Mở app ngân hàng để trả</strong>
+          <div class="pay-app__ds" id="payAppNhanh"></div>
+          <p class="pay-app__ghi-chu" id="payAppGhiChu"></p>
+          <details class="pay-app__khac">
+            <summary>Ngân hàng khác, MoMo</summary>
+            <p class="pay-app__ghi-chu">Bấm <strong>Lưu mã QR</strong> trước, rồi mở app, chọn quét QR và lấy ảnh vừa lưu. MoMo thì anh chị tự mở app MoMo.</p>
+            <div class="pay-app__ds" id="payAppKhac"></div>
+          </details>
         </div>
 
-        <p class="payment-help-note">
-          Quét trực tiếp bằng <strong>App Ngân hàng bất kỳ</strong> hoặc <strong>Ví MoMo</strong>. Nếu đang xem bằng chính điện thoại này, hãy bấm <strong>Tải ảnh QR về máy</strong> rồi chọn ảnh từ thư viện trong App Ngân hàng.
-        </p>
+        <div class="payment-qr-frame" id="payQrBox" role="img" aria-label="Mã QR chuyển khoản của quán"></div>
+        <p class="payment-help-note" id="payQrNote"></p>
+        <button type="button" class="pay-qr-goc" id="payQrGocBtn" hidden></button>
       </div>
 
       <div class="modal-sheet__footer modal-sheet__footer--stack">
-        <a
-          href="./assets/images/qr-thanh-toan.png"
-          download="QR-Thanh-Toan-20th08-Coffee.png"
-          class="btn btn--primary"
-          id="downloadPayQrBtn"
-        >
-          Tải ảnh QR về điện thoại
-        </a>
+        <button type="button" class="btn btn--primary" id="downloadPayQrBtn">Lưu mã QR</button>
         <p class="review-invite">
           Ghé quán thấy sao, anh chị kể giúp tiệm nhé:
           <a href="https://search.google.com/local/writereview?placeid=ChIJPT19ZAApdTER8GHzc95B1RA" data-link="review" target="_blank" rel="noopener noreferrer">Đánh giá trên Google</a>
@@ -960,6 +957,7 @@
   <div class="toast no-print" id="toastMsg" role="status" aria-live="polite" hidden></div>
 
   <script src="./scripts/menu-data.js"></script>
+  <script src="./scripts/thanh-toan.js"></script>
   <script src="./scripts/qr-gen.js"></script>
   <script src="./scripts/app.js"></script>
 </body>

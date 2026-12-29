@@ -1117,6 +1117,10 @@
         }
       }
 
+      root.ThanhToan.hien(
+        { tong: totals.count > 0 ? totals.total : 0, noiDung: state.lastPaymentTransferNote },
+        { formatVND: formatVND, showToast: showToast }
+      );
       payModal.hidden = false;
     }
 

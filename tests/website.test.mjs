@@ -57,6 +57,7 @@ test('Toàn bộ tài nguyên ảnh Logo, Menu gốc, QR Thanh toán và Gallery
     'scripts/app.js',
     'scripts/dau-trang.js',
     'scripts/ly-bay.js',
+    'scripts/thanh-toan.js',
     'styles/ly-bay.css',
     ...cafeData.lyBay.mon.flatMap((m) => [m.anh, m.hat].map((f) => `assets/images/ly-bay/${f}.webp`)),
     'assets/images/logo.png',
@@ -318,4 +319,28 @@ test('Màn ly bay dùng món có thật và nội dung tĩnh khớp menu', () =>
   assert.ok(html.includes(`id="lyBayTen">${first.name}<`));
   assert.ok(html.includes(`id="lyBayGia">${cafeApp.formatVND(first.price)}<`));
   assert.ok(html.includes(`id="lyBayMoTa">${first.desc}<`));
+});
+
+test('Mã QR có sẵn số tiền giữ nguyên tài khoản nhận của quán', () => {
+  const tt = require('../scripts/thanh-toan.js');
+  const { payment } = cafeData.brand;
+  const goc = tt.tachThe(payment.emv);
+  const ma = tt.maCoSoTien(payment.emv, 35000, 'BAN 01 20TH08');
+  const moi = tt.tachThe(ma);
+  const lay = (ds, t) => (ds.find((x) => x[0] === t) || [])[1];
+
+  assert.equal(tt.crc16(ma.slice(0, -4)), ma.slice(-4));
+  for (const the of ['26', '38', '53', '58']) assert.equal(lay(moi, the), lay(goc, the), `Thẻ ${the} bị đổi`);
+  assert.equal(lay(moi, '54'), '35000');
+  assert.equal(lay(moi, '62'), '0813BAN 01 20TH08');
+  assert.throws(() => tt.maCoSoTien(payment.emv.replace('PMC2', 'PMC3'), 35000, 'X'));
+  assert.throws(() => tt.maCoSoTien(payment.emv, 0, 'X'));
+
+  const don = { tong: 35000, noiDung: 'BAN 01 20TH08', quayVe: 'https://20th08.vn/' };
+  const url = new URL(tt.linkApp('mb', true, payment, don));
+  assert.ok(lay(goc, '38').includes(url.searchParams.get('ba').split('@')[0]));
+  assert.equal(url.searchParams.get('ba').split('@')[1], 'momo');
+  assert.equal(url.searchParams.get('am'), '35000');
+  assert.equal(url.searchParams.get('tn'), 'BAN 01 20TH08');
+  assert.equal(tt.linkApp('vcb', false, payment, don), 'https://dl.vietqr.io/pay?app=vcb');
 });
